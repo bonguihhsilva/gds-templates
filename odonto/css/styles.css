@@ -328,6 +328,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .mobile-nav-phone svg { color: var(--color-accent); }
 .mobile-nav .btn { width: 100%; justify-content: center; padding-block: 0.75em; }
+.mobile-nav .btn-primary { color: var(--color-accent-ink); }
+.mobile-nav[hidden] { display: none; }
 
 @media (max-width: 860px) {
   .main-nav, .header-actions { display: none; }

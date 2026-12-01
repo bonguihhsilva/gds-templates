@@ -1,11 +1,26 @@
-// Barra dados reais e links quebrados antes de publicar. Uso: node verificar.mjs [arquivo-de-termos]
+// Barra dados reais, envios e links quebrados antes de publicar. Uso: node verificar.mjs <arquivo-de-termos>
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const raiz = dirname(fileURLToPath(import.meta.url))
 const FICTICIO = '5500000000000'
-const plano = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const HOSTS = new Set([
+  'fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 'cdnjs.cloudflare.com', 'cdn.tailwindcss.com',
+  'images.unsplash.com', 'schema.org', 'www.w3.org', 'wa.me', 'demos.gds-frame.com',
+])
+const BINARIO = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|pdf|mp4|webm|mp3|zip)$/i
+
+const plano = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ')
+// Desfaz as formas comuns de esconder um texto: entidades HTML, %XX e \uXXXX.
+const decodificar = (s) => s
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&([a-z])(?:acute|grave|circ|tilde|uml|cedil);/gi, '$1')
+  .replace(/&nbsp;/gi, ' ').replace(/&mdash;/gi, '—').replace(/&ndash;/gi, '–').replace(/&amp;/gi, '&')
+  .replace(/(?:%[0-9a-f]{2})+/gi, (t) => { try { return decodeURIComponent(t) } catch { return t } })
+  .replace(/\\u([0-9a-f]{4})/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+
 const termos = process.argv[2]
   ? readFileSync(process.argv[2], 'utf8').split(/\r?\n/).map((t) => t.trim()).filter((t) => t && !t.startsWith('#'))
   : []
@@ -13,7 +28,7 @@ const termos = process.argv[2]
 const arquivos = []
 ;(function andar(dir) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {
-    if (item.name === '.git' || item.name === '.superpowers') continue
+    if (['.git', '.superpowers', '.claude'].includes(item.name)) continue
     const caminho = join(dir, item.name)
     if (item.isDirectory()) andar(caminho)
     else arquivos.push(caminho)
@@ -21,21 +36,38 @@ const arquivos = []
 })(raiz)
 
 const falhas = []
+if (!termos.length) falhas.push('sem arquivo de termos (ou vazio): nada garante que dados reais ficaram de fora')
+
 for (const arquivo of arquivos) {
   const nome = relative(raiz, arquivo).replaceAll('\\', '/')
   const falha = (linha, motivo) => falhas.push(`${nome}:${linha} ${motivo}`)
   for (const termo of termos) if (plano(nome).includes(plano(termo))) falha(0, `termo real no nome do arquivo: ${termo}`)
   if (/\.bak|docker-compose/i.test(nome)) falha(0, 'arquivo que nao deve ser publicado')
-  if (!/\.(html|css|js|md)$/i.test(nome)) continue
+  // O verificador e o teste dele citam os padroes que procuram.
+  if (nome === 'verificar.mjs' || nome === 'verificar.test.mjs') continue
 
-  const texto = readFileSync(arquivo, 'utf8')
+  const bytes = readFileSync(arquivo)
+  const binario = BINARIO.test(nome) || bytes.includes(0)
+  const texto = bytes.toString('utf8')
   const linhaDe = (indice) => texto.slice(0, indice).split('\n').length
 
-  texto.split('\n').forEach((linha, i) => {
-    const l = plano(linha)
-    for (const termo of termos) if (l.includes(plano(termo))) falha(i + 1, `termo real: ${termo}`)
-  })
+  const linhas = texto.split('\n')
+  const formas = (s) => [plano(s), plano(decodificar(s))]
+  const porLinha = linhas.map(formas)
+  const inteiro = formas(texto)
+  for (const termo of termos) {
+    const alvo = plano(termo)
+    const achadas = porLinha.flatMap((f, i) => (f.some((l) => l.includes(alvo)) ? [i + 1] : []))
+    for (const linha of achadas) falha(linha, `termo real: ${termo}`)
+    if (!achadas.length && inteiro.some((t) => t.includes(alvo))) falha(0, `termo real quebrado entre linhas: ${termo}`)
+  }
 
+  if (binario) {
+    const cru = bytes.toString('latin1')
+    if (cru.includes('Exif\0\0') || cru.includes('http://ns.adobe.com/xap/')) falha(0, 'imagem com metadados EXIF/XMP')
+    if (cru.startsWith('\x89PNG') && /tEXt|iTXt|zTXt|eXIf/.test(cru)) falha(0, 'imagem PNG com metadados de texto')
+    continue
+  }
   if (/\.md$/i.test(nome)) continue
 
   if (/\.html$/i.test(nome)) {
@@ -43,19 +75,23 @@ for (const arquivo of arquivos) {
     if (!texto.includes('data-demo-aviso')) falha(1, 'sem aviso de demonstracao')
   }
 
-  for (const m of texto.matchAll(/(?:wa\.me\/|[?&]phone=|tel:)(\+?[0-9][0-9 ().-]*)?/g)) {
+  for (const m of texto.matchAll(/(?:wa\.me\/|[?&]phone=|\btel:)(\+?[0-9][0-9 ().-]*)?/gi)) {
     const numero = (m[1] ?? '').replace(/\D/g, '')
     if (numero !== FICTICIO) falha(linhaDe(m.index), `telefone em link diferente do ficticio: ${m[0]}`)
   }
-  for (const m of texto.matchAll(/mailto:([^"'?\s>]+)/g)) if (!m[1].endsWith('@example.com')) falha(linhaDe(m.index), `e-mail: ${m[1]}`)
-  for (const m of texto.matchAll(/google\.com\/maps|maps\.google\.|goo\.gl\/maps/g)) falha(linhaDe(m.index), 'mapa do Google')
-  for (const m of texto.matchAll(/<form\b[^>]*\baction=["']https?:/gi)) falha(linhaDe(m.index), 'formulario envia para fora')
+  for (const m of texto.matchAll(/mailto:([^"'?\s>]+)/gi)) if (!/@example\.com$/i.test(m[1])) falha(linhaDe(m.index), `e-mail: ${m[1]}`)
+  for (const m of texto.matchAll(/[\w.+-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}/gi)) if (!/@example\.com$/i.test(m[0])) falha(linhaDe(m.index), `e-mail: ${m[0]}`)
+  for (const m of texto.matchAll(/google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps/gi)) falha(linhaDe(m.index), 'mapa do Google')
+  for (const m of texto.matchAll(/(?:https?:\/\/|["'(=]\s*\/\/)([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi)) {
+    if (!HOSTS.has(m[1].toLowerCase())) falha(linhaDe(m.index), `endereco fora da lista: ${m[1]}`)
+  }
+  for (const m of texto.matchAll(/<form\b|\bformaction\s*=|\bfetch\s*\(|XMLHttpRequest|sendBeacon/gi)) falha(linhaDe(m.index), `pode enviar dados: ${m[0]}`)
 
+  if (!/\.(html|css)$/i.test(nome)) continue
   const locais = [
     ...texto.matchAll(/\b(?:href|src)=["']([^"']*)["']/g),
     ...texto.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g),
   ]
-  if (!/\.(html|css)$/i.test(nome)) continue
   for (const m of locais) {
     const alvo = m[1].trim()
     if (!alvo || /^(#|%23|https?:|\/\/|data:|tel:|mailto:|javascript:)/i.test(alvo) || /[{}$]/.test(alvo)) continue
