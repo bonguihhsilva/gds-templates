@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://demos.gds-frame.com/odonto/">
+  <style>[data-demo-aviso]{position:fixed;left:10px;bottom:10px;z-index:2147483647;pointer-events:none;max-width:calc(100vw - 100px);padding:6px 12px;border:1px solid #22D3EE;border-radius:999px;background:#0A0B0D;color:#F4F1EB;font:600 11px/1.35 system-ui,sans-serif}@media (max-width:768px){[data-demo-aviso]{left:0;bottom:auto;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;max-width:none;padding:10px 2px;border-radius:6px;font-size:9px;line-height:1.2;white-space:nowrap}}</style>
+  <title>Clínica Sorriso Exemplo — Cuidado odontológico para toda a família</title>
+  <meta name="description" content="Clínica Sorriso Exemplo, em Cidade Exemplo. Atendimento completo para toda a família, em um ambiente acolhedor. Agende sua avaliação." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fbf3e9'/%3E%3Cpath d='M8 18c1.5 5 4.5 8 8 8s6.5-3 8-8' stroke='%232c5a21' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Dentist", "name": "Clínica Sorriso Exemplo", "telephone": "+5500000000000" }
+  </script>
+</head>
+<body>
+  <div data-demo-aviso role="note">Página de demonstração. Negócio e contatos fictícios.</div>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="logo">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span>Sorriso Exemplo</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost header-phone" href="tel:+5500000000000">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4.7c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>(00) 00000-0000 </span>
+        </a>
+        <a class="btn btn-primary" href="#agendar">Agendar avaliação</a>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+      <div class="mobile-nav-actions">
+        <a class="mobile-nav-phone" href="tel:+5500000000000">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4.7c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>(00) 00000-0000 </span>
+        </a>
+        <a class="btn btn-primary" href="#agendar">Agendar avaliação</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-reveal" style="--reveal-delay: 0ms">Odontologia geral · toda a família</p>
+          <h1 class="hero-reveal" style="--reveal-delay: 80ms">
+            Perca o medo, ganhe confiança e sorria com
+            <span class="mark">segurança</span>.
+          </h1>
+          <p class="hero-lead hero-reveal" style="--reveal-delay: 160ms">
+            Atendimento completo para crianças, adultos e idosos, com tempo de consulta que
+            respeita cada paciente e uma equipe que explica antes de tratar.
+          </p>
+          <div class="hero-actions hero-reveal" style="--reveal-delay: 220ms">
+            <a class="btn btn-primary btn-lg" href="#agendar">Agendar avaliação</a>
+            <a class="btn btn-text" href="#servicos">
+              Ver tratamentos
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <p class="hero-trust hero-reveal" style="--reveal-delay: 280ms">Atendimento a convênios selecionados · primeira avaliação sem compromisso</p>
+        </div>
+
+        <div class="hero-visual hero-reveal" style="--reveal-delay: 140ms">
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1609207825181-52d3214556dd?auto=format&fit=crop&w=900&q=80"
+            srcset="https://images.unsplash.com/photo-1609207825181-52d3214556dd?auto=format&fit=crop&w=700&q=80 700w,
+                    https://images.unsplash.com/photo-1609207825181-52d3214556dd?auto=format&fit=crop&w=1100&q=80 1100w"
+            sizes="(max-width: 900px) 90vw, 40vw"
+            width="900" height="1080"
+            alt="Consultório com parede de pedra natural, piso de madeira e vista para o jardim, durante um atendimento"
+            fetchpriority="high"
+          />
+          <div class="hero-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
+            <div>
+              <strong>Cidade Exemplo</strong>
+              <span>Rua Exemplo, 100, Centro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="services" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Tratamentos</p>
+          <h2 id="servicos-titulo">Cuidado odontológico em cada fase da vida</h2>
+          <p class="section-lead">Da primeira consulta infantil ao acompanhamento contínuo dos avós — um único endereço de confiança para a família inteira.</p>
+        </div>
+
+        <div class="service-bento">
+          <article class="service-tile service-tile--feature reveal reveal-scale" style="--reveal-delay: 0ms">
+            <img
+              src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=75"
+              srcset="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=700&q=75 700w,
+                      https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1000&q=75 1000w"
+              sizes="(max-width: 900px) 92vw, 46vw"
+              loading="lazy"
+              alt="Sala de atendimento iluminada por luz natural, com piso de madeira e poltrona odontológica"
+            />
+            <div class="service-tile-copy">
+              <h3>Check-up e limpeza</h3>
+              <p>Avaliação completa e profilaxia periódica, para prevenir antes de tratar.</p>
+            </div>
+          </article>
+
+          <article class="service-tile reveal" style="--tile-num: '02'; --reveal-delay: 80ms">
+            <h3>Restaurações</h3>
+            <p>Tratamento de cáries e reparos estéticos com materiais duráveis e naturais.</p>
+          </article>
+
+          <article class="service-tile reveal" style="--tile-num: '03'; --reveal-delay: 140ms">
+            <h3>Odontopediatria</h3>
+            <p>Consultas pensadas para deixar as crianças confortáveis desde a primeira visita.</p>
+          </article>
+
+          <article class="service-tile reveal" style="--tile-num: '04'; --reveal-delay: 200ms">
+            <h3>Ortodontia</h3>
+            <p>Acompanhamento de aparelhos fixos e alinhadores, para todas as idades.</p>
+          </article>
+
+          <article class="service-tile reveal" style="--tile-num: '05'; --reveal-delay: 260ms">
+            <h3>Próteses e implantes</h3>
+            <p>Reabilitação funcional e estética para recuperar conforto ao mastigar e sorrir.</p>
+          </article>
+
+          <article class="service-tile service-tile--wide reveal" style="--tile-num: '06'; --reveal-delay: 320ms">
+            <h3>Clareamento dental</h3>
+            <p>Protocolo supervisionado, com foco em saúde do esmalte antes da estética.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="about" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <img
+            class="reveal reveal-scale"
+            src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80"
+            srcset="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80 600w,
+                    https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80 1000w"
+            sizes="(max-width: 860px) 88vw, 38vw"
+            loading="lazy"
+            alt="Dentista mostrando radiografia ao paciente e explicando o tratamento"
+          />
+        </div>
+
+        <div class="about-copy reveal">
+          <p class="eyebrow">Sobre a clínica</p>
+          <h2 id="sobre-titulo">Um consultório pensado para durar gerações de confiança</h2>
+          <blockquote class="pull-quote">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            Nosso trabalho começa muito antes da cadeira: é ouvir o paciente, explicar cada
+            etapa e só então tratar.
+          </blockquote>
+          <dl class="credentials">
+            <div>
+              <dt>Responsável técnico</dt>
+              <dd>Dr. Exemplo — CRO XX 00000</dd>
+            </div>
+            <div>
+              <dt>Formação</dt>
+              <dd>[Graduação e especializações a definir]</dd>
+            </div>
+            <div>
+              <dt>Atendimento</dt>
+              <dd>Crianças, adultos e idosos, em ambiente climatizado e acessível</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO / CONTATO ============ -->
+    <section class="location" id="localizacao" aria-labelledby="localizacao-titulo">
+      <div class="container location-grid">
+        <div class="location-info reveal">
+          <p class="eyebrow">Visite ou agende</p>
+          <h2 id="localizacao-titulo">Estamos por perto, prontos para receber sua família</h2>
+
+          <ul class="info-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Rua Exemplo, 100, Centro, Cidade Exemplo</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4.7c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1L6.6 10.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <a href="tel:+5500000000000">(00) 00000-0000</a>
+            </li>
+          </ul>
+
+          <h3 class="hours-title">Horário de atendimento</h3>
+          <table class="hours-table">
+            <tbody>
+              <tr><th scope="row">Segunda a sexta</th><td>08h às 19h</td></tr>
+              <tr><th scope="row">Sábado</th><td>08h às 13h</td></tr>
+              <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+            </tbody>
+          </table>
+
+          <a class="btn btn-primary" id="agendar" href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+            Agendar pelo WhatsApp
+          </a>
+        </div>
+
+        <div class="location-map reveal">
+          <div style="display:grid;place-items:center;width:100%;height:100%;min-height:260px;background:#e5e7eb;color:#374151;font-weight:600" role="img" aria-label="Mapa de exemplo">Mapa de exemplo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-titulo">
+      <div class="container faq-grid">
+        <div class="faq-head reveal">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2 id="faq-titulo">Perguntas que ouvimos com frequência</h2>
+          <p class="section-lead">Não encontrou o que precisa? Fale com a gente pelo WhatsApp.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span>Vocês atendem por convênio?</span>
+              <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer"><p>Atendemos alguns convênios selecionados. Envie o nome do seu plano pelo WhatsApp e confirmamos na hora.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>A primeira consulta tem custo?</span>
+              <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer"><p>A avaliação inicial é sem compromisso. A partir dela, montamos um plano de tratamento com valores claros antes de qualquer procedimento.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Vocês atendem crianças pequenas?</span>
+              <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer"><p>Sim. Recomendamos a primeira visita já nos primeiros anos, num ambiente pensado para deixar a criança à vontade.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Tenho medo de dentista — como vocês lidam com isso?</span>
+              <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer"><p>É mais comum do que parece. Explicamos cada etapa antes de começar e respeitamos o seu ritmo — nada é feito sem você entender o porquê.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Como funciona o agendamento?</span>
+              <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer"><p>Basta chamar no WhatsApp ou ligar durante o horário de atendimento. Confirmamos data e horário no mesmo dia.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="cta-final">
+      <div class="container cta-final-inner reveal">
+        <h2>Vamos cuidar do sorriso da sua família?</h2>
+        <p>Marque uma avaliação e conheça o consultório sem compromisso.</p>
+        <a class="btn btn-primary btn-lg" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar avaliação</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#topo" class="logo footer-logo">
+        <span class="logo-mark logo-mark--sm" aria-hidden="true">S</span>
+        <span>Sorriso Exemplo</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <p class="footer-meta">© <span id="ano"></span> Clínica Sorriso Exemplo. CRO XX 00000. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

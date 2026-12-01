@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://demos.gds-frame.com/cabana/">
+  <style>[data-demo-aviso]{position:fixed;left:10px;bottom:10px;z-index:2147483647;pointer-events:none;max-width:calc(100vw - 100px);padding:6px 12px;border:1px solid #22D3EE;border-radius:999px;background:#0A0B0D;color:#F4F1EB;font:600 11px/1.35 system-ui,sans-serif}@media (max-width:768px){[data-demo-aviso]{left:0;bottom:auto;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;max-width:none;padding:10px 2px;border-radius:6px;font-size:9px;line-height:1.2;white-space:nowrap}}</style>
+  <title>AURA | Eco-Cabana Romântica &amp; Sanctuary Retreat</title>
+  <meta name="description" content="Um refúgio ecológico cinematográfico imerso na floresta. Luxo sustentável, hidromassagem sob as estrelas e arquitetura de vidro 360°.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            sanctuary: {
+              950: '#060907',
+              900: '#0c120e',
+              850: '#121b15',
+              800: '#18241d',
+              700: '#26382e',
+              gold: '#cba368',
+              'gold-light': '#e5be85',
+              'gold-dark': '#9b763e',
+              mist: '#e8ece9',
+              sage: '#8c9c90',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 8s ease-in-out infinite',
+            'glow': 'glow 4s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            glow: {
+              '0%': { opacity: '0.3', filter: 'blur(20px)' },
+              '100%': { opacity: '0.7', filter: 'blur(35px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Selection */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #060907; }
+    ::-webkit-scrollbar-thumb { background: #26382e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #cba368; }
+    ::selection { background: #cba368; color: #060907; }
+
+    /* Custom Noise Grain Overlay */
+    .bg-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* Hardware Double-Bezel Pattern */
+    .bezel-outer {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5);
+    }
+    .bezel-inner {
+      background: #0c120e;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Custom Cursor */
+    @media (min-width: 1024px) {
+      body { cursor: default; }
+      .cursor-dot, .cursor-ring {
+        pointer-events: none;
+        position: fixed;
+        top: 0; left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9999;
+        transition: transform 0.15s ease-out, opacity 0.15s ease-out;
+      }
+      .cursor-dot { width: 8px; height: 8px; background-color: #cba368; }
+      .cursor-ring { width: 36px; height: 36px; border: 1px solid rgba(203, 163, 104, 0.4); transition: width 0.3s, height 0.3s, border-color 0.3s; }
+    }
+
+    /* Text Glow */
+    .glow-gold {
+      text-shadow: 0 0 25px rgba(203, 163, 104, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-sanctuary-950 text-sanctuary-mist font-sans antialiased selection:bg-sanctuary-gold selection:text-sanctuary-950 overflow-x-hidden">
+  <div data-demo-aviso role="note">Página de demonstração. Negócio e contatos fictícios.</div>
+
+  <!-- Fixed Ambient Noise Grain -->
+  <div class="fixed inset-0 bg-noise pointer-events-none z-50"></div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="cursor-dot hidden lg:block" id="cursor-dot"></div>
+  <div class="cursor-ring hidden lg:block" id="cursor-ring"></div>
+
+  <!-- Ambient Light Orbs -->
+  <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-emerald-950/20 animate-glow pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-sanctuary-gold/10 animate-glow pointer-events-none z-0" style="animation-delay: -3s;"></div>
+
+  <!-- 01. FLOATING ISLAND NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-40 pt-6 px-4 flex justify-center">
+    <nav class="w-full max-w-5xl bg-sanctuary-900/70 backdrop-blur-2xl border border-white/10 rounded-full px-6 py-3.5 flex items-center justify-between shadow-2xl transition-all duration-500 hover:border-sanctuary-gold/40">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-sanctuary-800 border border-sanctuary-gold/30 flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:border-sanctuary-gold">
+          <i data-lucide="trees" class="w-4 h-4 text-sanctuary-gold"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif tracking-widest text-lg font-bold text-white group-hover:text-sanctuary-gold transition-colors">AURA</span>
+          <span class="text-[9px] uppercase tracking-[0.25em] text-sanctuary-sage -mt-1">Sanctuary</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.15em] font-medium text-sanctuary-sage">
+        <a href="#experiencia" class="hover:text-sanctuary-gold transition-colors py-1 relative group">
+          Experiência
+          <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-sanctuary-gold transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#cabana" class="hover:text-sanctuary-gold transition-colors py-1 relative group">
+          A Cabana
+          <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-sanctuary-gold transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#som-floresta" class="hover:text-sanctuary-gold transition-colors py-1 relative group">
+          Audio Immersion
+          <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-sanctuary-gold transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#sustentabilidade" class="hover:text-sanctuary-gold transition-colors py-1 relative group">
+          Eco-Luxo
+          <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-sanctuary-gold transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </div>
+
+      <!-- Action Button & Audio Toggle -->
+      <div class="flex items-center gap-3">
+        <!-- Sound Master Toggle -->
+        <button id="sound-master-btn" class="w-9 h-9 rounded-full bg-sanctuary-800/80 border border-white/10 flex items-center justify-center text-sanctuary-sage hover:text-sanctuary-gold hover:border-sanctuary-gold/40 transition-all" title="Sons da Natureza">
+          <i data-lucide="volume-x" id="sound-icon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- CTA Button with Nested Arrow -->
+        <a href="#reserva" class="group relative inline-flex items-center gap-3 bg-sanctuary-gold text-sanctuary-950 font-semibold text-xs uppercase tracking-wider rounded-full pl-5 pr-2 py-2 transition-all duration-500 hover:bg-sanctuary-gold-light hover:shadow-[0_0_25px_rgba(203,163,104,0.4)] active:scale-95">
+          <span>Reservar Refúgio</span>
+          <div class="w-7 h-7 rounded-full bg-sanctuary-950/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-sanctuary-950"></i>
+          </div>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 02. HERO SCENE (CINEMATIC FULLSCREEN) -->
+  <section class="relative min-h-[100dvh] flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
+    <!-- Hero Background Visual Layer -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=2000&q=85" alt="Cabana ecológica na floresta ao anoitecer" class="w-full h-full object-cover object-center scale-105 filter brightness-[0.45] contrast-[1.1] transition-transform duration-[10000ms]" id="hero-bg-img">
+      <div class="absolute inset-0 bg-gradient-to-b from-sanctuary-950/80 via-sanctuary-950/40 to-sanctuary-950"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-sanctuary-950/70 via-transparent to-sanctuary-950/70"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto text-center flex flex-col items-center">
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex items-center gap-2 rounded-full bg-sanctuary-900/80 border border-sanctuary-gold/30 px-4 py-1.5 backdrop-blur-md mb-8 animate-float">
+        <span class="w-2 h-2 rounded-full bg-sanctuary-gold animate-ping"></span>
+        <span class="text-[10px] sm:text-xs uppercase tracking-[0.25em] font-medium text-sanctuary-gold">Mantiqueira • Reserva Exclusiva</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.08] mb-8 max-w-4xl opacity-0 translate-y-8" id="hero-title">
+        Onde o tempo desacelera <br class="hidden sm:inline">
+        <span class="italic font-light text-sanctuary-gold glow-gold">na copa das árvores.</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-sm sm:text-lg md:text-xl text-sanctuary-sage font-light max-w-2xl leading-relaxed mb-10 opacity-0 translate-y-8" id="hero-subtitle">
+        Uma santuário de vidro e madeira sustentável suspenso no coração da mata Atlântica. Hidromassagem sob as estrelas, silêncio absoluto e luxo 100% neutro em carbono.
+      </p>
+
+      <!-- Action Buttons Group -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 opacity-0 translate-y-8" id="hero-cta">
+        <a href="#reserva" class="w-full sm:w-auto group relative inline-flex items-center justify-center gap-4 bg-sanctuary-gold text-sanctuary-950 font-bold text-xs uppercase tracking-[0.2em] rounded-full px-8 py-4 transition-all duration-500 hover:bg-sanctuary-gold-light hover:shadow-[0_0_35px_rgba(203,163,104,0.5)] active:scale-98">
+          <span>Ver Disponibilidade</span>
+          <div class="w-7 h-7 rounded-full bg-sanctuary-950/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+            <i data-lucide="calendar" class="w-4 h-4 text-sanctuary-950"></i>
+          </div>
+        </a>
+
+        <a href="#experiencia" class="w-full sm:w-auto group inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-white border border-white/15 rounded-full px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium backdrop-blur-md transition-all duration-300">
+          <span>Explorar a Cabana</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-sanctuary-sage group-hover:translate-y-0.5 transition-transform"></i>
+        </a>
+      </div>
+
+      <!-- Quick Metrics Bar -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-12 mt-20 pt-8 border-t border-white/10 w-full max-w-3xl opacity-0" id="hero-metrics">
+        <div class="text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-white font-light">1.250m</div>
+          <div class="text-[10px] uppercase tracking-widest text-sanctuary-sage mt-1">Altitude Privativa</div>
+        </div>
+        <div class="text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-sanctuary-gold font-light">360°</div>
+          <div class="text-[10px] uppercase tracking-widest text-sanctuary-sage mt-1">Vista Panorâmica</div>
+        </div>
+        <div class="text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-white font-light">100%</div>
+          <div class="text-[10px] uppercase tracking-widest text-sanctuary-sage mt-1">Off-Grid Solar</div>
+        </div>
+        <div class="text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-sanctuary-gold font-light">4.98 ★</div>
+          <div class="text-[10px] uppercase tracking-widest text-sanctuary-sage mt-1">Avaliação dos Hóspedes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. AUDIO IMMERSION PLAYER (INTERACTIVE SOUNDSCAPE) -->
+  <section id="som-floresta" class="py-24 px-4 relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="bezel-outer rounded-[2.5rem] p-2 sm:p-3">
+        <div class="bezel-inner rounded-[calc(2.5rem-0.75rem)] p-8 sm:p-12 relative overflow-hidden">
+          <!-- Subtle Glow Background -->
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-sanctuary-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Info -->
+            <div class="lg:col-span-5">
+              <div class="inline-flex items-center gap-2 rounded-full bg-sanctuary-gold/10 border border-sanctuary-gold/20 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-sanctuary-gold font-medium mb-4">
+                <i data-lucide="headphones" class="w-3 h-3"></i>
+                <span>Soundscape Synthesizer</span>
+              </div>
+              <h2 class="font-serif text-3xl sm:text-4xl text-white font-normal mb-4">Sinta a atmosfera antes de chegar</h2>
+              <p class="text-xs sm:text-sm text-sanctuary-sage leading-relaxed font-light mb-6">
+                Experimente a sinfonia sensorial de AURA. Combine o som da chuva sobre as folhas, o crepitar da lareira e o vento da serra em tempo real.
+              </p>
+              <div class="flex items-center gap-3 text-xs text-sanctuary-gold">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Áudio sintetizado via Web Audio API nativa</span>
+              </div>
+            </div>
+
+            <!-- Right Controls (Mixer) -->
+            <div class="lg:col-span-7 bg-sanctuary-950/80 rounded-2xl p-6 border border-white/5 backdrop-blur-md space-y-6">
+              
+              <!-- Fireplace Channel -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="flex items-center gap-2 text-white font-medium">
+                    <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i> Lareira Aconchegante
+                  </span>
+                  <span class="text-sanctuary-sage font-mono text-[11px]" id="fire-val">0%</span>
+                </div>
+                <input type="range" id="slider-fire" min="0" max="100" value="0" class="w-full h-1.5 bg-sanctuary-800 rounded-lg appearance-none cursor-pointer accent-sanctuary-gold">
+              </div>
+
+              <!-- Rain Channel -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="flex items-center gap-2 text-white font-medium">
+                    <i data-lucide="cloud-rain" class="w-4 h-4 text-sky-400"></i> Chuva Suave nas Folhas
+                  </span>
+                  <span class="text-sanctuary-sage font-mono text-[11px]" id="rain-val">0%</span>
+                </div>
+                <input type="range" id="slider-rain" min="0" max="100" value="0" class="w-full h-1.5 bg-sanctuary-800 rounded-lg appearance-none cursor-pointer accent-sanctuary-gold">
+              </div>
+
+              <!-- Wind Channel -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="flex items-center gap-2 text-white font-medium">
+                    <i data-lucide="wind" class="w-4 h-4 text-emerald-400"></i> Vento nas Copas das Árvores
+                  </span>
+                  <span class="text-sanctuary-sage font-mono text-[11px]" id="wind-val">0%</span>
+                </div>
+                <input type="range" id="slider-wind" min="0" max="100" value="0" class="w-full h-1.5 bg-sanctuary-800 rounded-lg appearance-none cursor-pointer accent-sanctuary-gold">
+              </div>
+
+              <!-- Preset Quick Mixes -->
+              <div class="pt-4 border-t border-white/5 flex flex-wrap items-center gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-sanctuary-sage mr-2">Presets:</span>
+                <button onclick="setSoundPreset(70, 40, 20)" class="text-[11px] px-3 py-1 rounded-full bg-sanctuary-800 hover:bg-sanctuary-gold hover:text-sanctuary-950 text-sanctuary-mist transition-colors">Noite de Lareira</button>
+                <button onclick="setSoundPreset(20, 80, 50)" class="text-[11px] px-3 py-1 rounded-full bg-sanctuary-800 hover:bg-sanctuary-gold hover:text-sanctuary-950 text-sanctuary-mist transition-colors">Tarde Chuvosa</button>
+                <button onclick="setSoundPreset(0, 0, 0)" class="text-[11px] px-3 py-1 rounded-full bg-red-950/40 text-red-300 border border-red-900/40 hover:bg-red-900/60 transition-colors ml-auto">Silenciar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. ASYMMETRICAL BENTO GRID (SANCTUARY SPECS) -->
+  <section id="cabana" class="py-24 px-4 relative z-10">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-[10px] uppercase tracking-[0.3em] font-semibold text-sanctuary-gold">Arquitetura &amp; Conforto</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal mt-3 mb-6">Desenhada para a intimidade e contemplação</h2>
+        <p class="text-sm sm:text-base text-sanctuary-sage font-light">
+          Cada metro quadrado de AURA foi projetado para integrar a exuberância da natureza ao conforto inigualável do estilo nórdico contemporâneo.
+        </p>
+      </div>
+
+      <!-- Bento Grid Container -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        
+        <!-- Bento Item 1: Glass Dome Architecture (Big Feature) -->
+        <div class="md:col-span-8 bento-card">
+          <div class="bezel-outer rounded-[2rem] p-2 h-full">
+            <div class="bezel-inner rounded-[calc(2rem-0.5rem)] p-8 h-full relative overflow-hidden flex flex-col justify-end min-h-[380px] group">
+              <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" alt="Vista interior da cabana de vidro" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.5] group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-sanctuary-950 via-sanctuary-950/40 to-transparent"></div>
+              
+              <div class="relative z-10 max-w-lg">
+                <div class="w-10 h-10 rounded-full bg-sanctuary-gold/20 border border-sanctuary-gold/40 flex items-center justify-center text-sanctuary-gold mb-4 backdrop-blur-md">
+                  <i data-lucide="eye" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-white font-normal mb-2">Fachada 360° em Vidro Espelhado</h3>
+                <p class="text-xs sm:text-sm text-sanctuary-sage font-light leading-relaxed">
+                  Visão ininterrupta do vale com total privacidade térmica e acústica. O vidro possui película inteligente que reflete o exterior durante o dia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 2: Hydro Spa -->
+        <div class="md:col-span-4 bento-card">
+          <div class="bezel-outer rounded-[2rem] p-2 h-full">
+            <div class="bezel-inner rounded-[calc(2rem-0.5rem)] p-8 h-full relative overflow-hidden flex flex-col justify-end min-h-[380px] group">
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Hidromassagem aquecida" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.55] group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-sanctuary-950 via-sanctuary-950/30 to-transparent"></div>
+              
+              <div class="relative z-10">
+                <div class="w-10 h-10 rounded-full bg-sanctuary-gold/20 border border-sanctuary-gold/40 flex items-center justify-center text-sanctuary-gold mb-4 backdrop-blur-md">
+                  <i data-lucide="waves" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif text-xl text-white font-normal mb-2">Jacuzzi com Hidro Aquecida</h3>
+                <p class="text-xs text-sanctuary-sage font-light">
+                  Aquecimento solar a 38°C no deck suspenso com iluminação cromoterapêutica para observação de estrelas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 3: 4K Cinema -->
+        <div class="md:col-span-4 bento-card">
+          <div class="bezel-outer rounded-[2rem] p-2 h-full">
+            <div class="bezel-inner rounded-[calc(2rem-0.5rem)] p-8 h-full relative overflow-hidden flex flex-col justify-between min-h-[320px] bg-sanctuary-900">
+              <div class="w-10 h-10 rounded-full bg-sanctuary-gold/20 border border-sanctuary-gold/40 flex items-center justify-center text-sanctuary-gold backdrop-blur-md">
+                <i data-lucide="projector" class="w-5 h-5"></i>
+              </div>
+              
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-sanctuary-gold">Tecnologia &amp; Lazer</span>
+                <h3 class="font-serif text-xl text-white font-normal mt-1 mb-2">Projetor 4K Laser &amp; Som Dolby Atmos</h3>
+                <p class="text-xs text-sanctuary-sage font-light leading-relaxed">
+                  Tela retrátil automatizada de 120 polegadas com acesso a Netflix, Apple TV e listas curadas de cinema de arte.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 4: Artisan Breakfast -->
+        <div class="md:col-span-4 bento-card">
+          <div class="bezel-outer rounded-[2rem] p-2 h-full">
+            <div class="bezel-inner rounded-[calc(2rem-0.5rem)] p-8 h-full relative overflow-hidden flex flex-col justify-between min-h-[320px] bg-sanctuary-900">
+              <div class="w-10 h-10 rounded-full bg-sanctuary-gold/20 border border-sanctuary-gold/40 flex items-center justify-center text-sanctuary-gold backdrop-blur-md">
+                <i data-lucide="coffee" class="w-5 h-5"></i>
+              </div>
+              
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-sanctuary-gold">Gastronomia Local</span>
+                <h3 class="font-serif text-xl text-white font-normal mt-1 mb-2">Cesta Gourmet em Píquenique</h3>
+                <p class="text-xs text-sanctuary-sage font-light leading-relaxed">
+                  Pães artesanais de fermentação natural, queijos da Serra da Mantiqueira, café especial moído na hora e frutas orgânicas colhidas no dia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 5: Fire Pit & Astronomy -->
+        <div class="md:col-span-4 bento-card">
+          <div class="bezel-outer rounded-[2rem] p-2 h-full">
+            <div class="bezel-inner rounded-[calc(2rem-0.5rem)] p-8 h-full relative overflow-hidden flex flex-col justify-between min-h-[320px] bg-sanctuary-900">
+              <div class="w-10 h-10 rounded-full bg-sanctuary-gold/20 border border-sanctuary-gold/40 flex items-center justify-center text-sanctuary-gold backdrop-blur-md">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-sanctuary-gold">Experiência Noturna</span>
+                <h3 class="font-serif text-xl text-white font-normal mt-1 mb-2">Fogo de Chão &amp; Telescópio</h3>
+                <p class="text-xs text-sanctuary-sage font-light leading-relaxed">
+                  Espaço privativo ao ar livre com lareira externa, vinho de vinícola boutique parceira e telescópio para observação da Via Láctea.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. INTERACTIVE HOTSPOT GALLERY -->
+  <section id="experiencia" class="py-24 px-4 relative z-10 bg-sanctuary-900/40">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-[10px] uppercase tracking-[0.3em] font-semibold text-sanctuary-gold">Tour Interativo</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal mt-3 mb-4">Explore cada canto da AURA</h2>
+        <p class="text-xs sm:text-sm text-sanctuary-sage font-light">Clique nos pontos luminosos para descobrir os detalhes exclusivos de cada área.</p>
+      </div>
+
+      <!-- Main Image Container with Hotspots -->
+      <div class="bezel-outer rounded-[2.5rem] p-2 sm:p-3 relative overflow-hidden">
+        <div class="bezel-inner rounded-[calc(2.5rem-0.75rem)] relative overflow-hidden min-h-[480px] sm:min-h-[580px] flex items-center justify-center">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85" alt="Vista geral do refúgio" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.6]">
+          <div class="absolute inset-0 bg-gradient-to-t from-sanctuary-950 via-transparent to-sanctuary-950/40"></div>
+
+          <!-- Hotspot 1: Bed Sky View -->
+          <div class="absolute top-[35%] left-[30%] z-20 group">
+            <button class="relative w-8 h-8 rounded-full bg-sanctuary-gold/80 text-sanctuary-950 flex items-center justify-center font-bold text-xs shadow-lg hover:scale-125 transition-transform duration-300">
+              <span class="absolute inset-0 rounded-full bg-sanctuary-gold animate-ping opacity-75"></span>
+              <span>1</span>
+            </button>
+            <!-- Hotspot Popover -->
+            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 p-4 rounded-2xl bg-sanctuary-950/95 border border-sanctuary-gold/40 backdrop-blur-xl text-left opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 translate-y-2 group-hover:translate-y-0 shadow-2xl z-30">
+              <h4 class="font-serif text-sm text-white font-bold mb-1">Cama King com Teto de Vidro</h4>
+              <p class="text-[11px] text-sanctuary-sage font-light">Lençóis de algodão egípcio 600 fios com vista panorâmica para o céu estrelado diretamente da cama.</p>
+            </div>
+          </div>
+
+          <!-- Hotspot 2: Outdoor Hydro -->
+          <div class="absolute top-[65%] left-[70%] z-20 group">
+            <button class="relative w-8 h-8 rounded-full bg-sanctuary-gold/80 text-sanctuary-950 flex items-center justify-center font-bold text-xs shadow-lg hover:scale-125 transition-transform duration-300">
+              <span class="absolute inset-0 rounded-full bg-sanctuary-gold animate-ping opacity-75"></span>
+              <span>2</span>
+            </button>
+            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 p-4 rounded-2xl bg-sanctuary-950/95 border border-sanctuary-gold/40 backdrop-blur-xl text-left opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 translate-y-2 group-hover:translate-y-0 shadow-2xl z-30">
+              <h4 class="font-serif text-sm text-white font-bold mb-1">Deck em Cumaru Sustentável</h4>
+              <p class="text-[11px] text-sanctuary-sage font-light">Espaço exterior integrado de 40m² projetado para meditação, yoga e banhos de imersão quentes.</p>
+            </div>
+          </div>
+
+          <!-- Hotspot 3: Organic Kitchen -->
+          <div class="absolute top-[50%] left-[52%] z-20 group">
+            <button class="relative w-8 h-8 rounded-full bg-sanctuary-gold/80 text-sanctuary-950 flex items-center justify-center font-bold text-xs shadow-lg hover:scale-125 transition-transform duration-300">
+              <span class="absolute inset-0 rounded-full bg-sanctuary-gold animate-ping opacity-75"></span>
+              <span>3</span>
+            </button>
+            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 p-4 rounded-2xl bg-sanctuary-950/95 border border-sanctuary-gold/40 backdrop-blur-xl text-left opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 translate-y-2 group-hover:translate-y-0 shadow-2xl z-30">
+              <h4 class="font-serif text-sm text-white font-bold mb-1">Cozinha de Chef Equipada</h4>
+              <p class="text-[11px] text-sanctuary-sage font-light">Fogão de indução, adega climatizada com rótulos selecionados e moinho de café espresso.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. ECO-CONSCIOUS PHILOSOPHY -->
+  <section id="sustentabilidade" class="py-24 px-4 relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="bezel-outer rounded-[2.5rem] p-2 sm:p-3">
+        <div class="bezel-inner rounded-[calc(2.5rem-0.75rem)] p-8 sm:p-16 relative overflow-hidden bg-gradient-to-br from-sanctuary-900 to-sanctuary-950">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full bg-emerald-950/60 border border-emerald-500/30 px-3.5 py-1 text-[10px] uppercase tracking-[0.2em] text-emerald-400 font-medium mb-6">
+              <i data-lucide="leaf" class="w-3 h-3"></i>
+              <span>Compromisso Ambiental</span>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal leading-tight mb-6">
+              O luxo absoluto não exige cicatrizes na terra.
+            </h2>
+
+            <p class="text-xs sm:text-sm text-sanctuary-sage font-light leading-relaxed mb-8">
+              AURA opera sob o conceito de impacto zero. Toda a energia é captada por painéis solares bifaciais, a água provém de nascente pura filtrada por gravidade e 100% dos resíduos orgânicos alimentam nossa horta biodinâmica.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
+              <div>
+                <div class="text-xl font-serif text-white font-normal">Zero Plástico</div>
+                <div class="text-[11px] text-sanctuary-sage mt-1 font-light">Amenities 100% biodegradáveis e garrafas de vidro reutilizáveis.</div>
+              </div>
+              <div>
+                <div class="text-xl font-serif text-sanctuary-gold font-normal">Replantio</div>
+                <div class="text-[11px] text-sanctuary-sage mt-1 font-light">5 árvores nativas plantadas na serra a cada reserva efetuada.</div>
+              </div>
+              <div>
+                <div class="text-xl font-serif text-white font-normal">Flora Preservada</div>
+                <div class="text-[11px] text-sanctuary-sage mt-1 font-light">Estrutura sobre palafitas para não compactar o solo da mata.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. INTERACTIVE RESERVATION CALCULATOR & BOOKING DECK -->
+  <section id="reserva" class="py-24 px-4 relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-[10px] uppercase tracking-[0.3em] font-semibold text-sanctuary-gold">Reserve sua Estadia</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal mt-3 mb-4">Monte sua experiência romântica</h2>
+        <p class="text-xs sm:text-sm text-sanctuary-sage font-light">Personalize as diárias e adicione mimos exclusivos para o casal.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Calculator Form -->
+        <div class="lg:col-span-7 bg-sanctuary-900/90 border border-white/10 rounded-[2rem] p-6 sm:p-8 backdrop-blur-xl">
+          <h3 class="font-serif text-xl text-white font-normal mb-6 flex items-center gap-2">
+            <i data-lucide="sliders" class="w-5 h-5 text-sanctuary-gold"></i>
+            <span>Configurar Permanência</span>
+          </h3>
+
+          <!-- Nights Selector -->
+          <div class="mb-8">
+            <label class="block text-xs uppercase tracking-wider text-sanctuary-sage mb-3">Quantidade de Noites</label>
+            <div class="flex items-center gap-3">
+              <button onclick="updateNights(-1)" class="w-10 h-10 rounded-xl bg-sanctuary-800 border border-white/10 text-white font-bold text-lg hover:border-sanctuary-gold hover:text-sanctuary-gold transition-colors">-</button>
+              <span class="font-serif text-2xl text-white w-16 text-center" id="nights-display">2</span>
+              <button onclick="updateNights(1)" class="w-10 h-10 rounded-xl bg-sanctuary-800 border border-white/10 text-white font-bold text-lg hover:border-sanctuary-gold hover:text-sanctuary-gold transition-colors">+</button>
+              <span class="text-xs text-sanctuary-sage ml-2">(Mínimo 2 diárias)</span>
+            </div>
+          </div>
+
+          <!-- Add-ons Selection -->
+          <div class="space-y-4 mb-8">
+            <label class="block text-xs uppercase tracking-wider text-sanctuary-sage mb-2">Experiências Adicionais (Opcional)</label>
+            
+            <label class="flex items-center justify-between p-4 rounded-xl bg-sanctuary-950/60 border border-white/5 hover:border-sanctuary-gold/30 cursor-pointer transition-all">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="addon-dinner" onchange="calculateTotal()" class="w-4 h-4 rounded bg-sanctuary-800 border-white/20 text-sanctuary-gold focus:ring-sanctuary-gold">
+                <div>
+                  <div class="text-xs font-semibold text-white">Jantar Privativo com Chef Local</div>
+                  <div class="text-[11px] text-sanctuary-sage">Menu de 4 tempos harmonizado com vinhos orgânicos</div>
+                </div>
+              </div>
+              <span class="text-xs font-serif text-sanctuary-gold">+ R$ 580</span>
+            </label>
+
+            <label class="flex items-center justify-between p-4 rounded-xl bg-sanctuary-950/60 border border-white/5 hover:border-sanctuary-gold/30 cursor-pointer transition-all">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="addon-massage" onchange="calculateTotal()" class="w-4 h-4 rounded bg-sanctuary-800 border-white/20 text-sanctuary-gold focus:ring-sanctuary-gold">
+                <div>
+                  <div class="text-xs font-semibold text-white">Massagem Relaxante a Dois no Deck</div>
+                  <div class="text-[11px] text-sanctuary-sage">60 min com óleos essenciais da Mantiqueira</div>
+                </div>
+              </div>
+              <span class="text-xs font-serif text-sanctuary-gold">+ R$ 420</span>
+            </label>
+
+            <label class="flex items-center justify-between p-4 rounded-xl bg-sanctuary-950/60 border border-white/5 hover:border-sanctuary-gold/30 cursor-pointer transition-all">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="addon-wine" onchange="calculateTotal()" class="w-4 h-4 rounded bg-sanctuary-800 border-white/20 text-sanctuary-gold focus:ring-sanctuary-gold">
+                <div>
+                  <div class="text-xs font-semibold text-white">Kit Boas-Vindas Champagne &amp; Frutas</div>
+                  <div class="text-[11px] text-sanctuary-sage">Veuve Clicquot + morangos orgânicos e trufas</div>
+                </div>
+              </div>
+              <span class="text-xs font-serif text-sanctuary-gold">+ R$ 690</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Summary & Final Booking Card -->
+        <div class="lg:col-span-5 bg-gradient-to-b from-sanctuary-900 to-sanctuary-950 border border-sanctuary-gold/30 rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-sanctuary-gold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-sanctuary-gold mb-2">Resumo do Investimento</div>
+            <h4 class="font-serif text-2xl text-white font-normal mb-6">Sua Estadia em AURA</h4>
+
+            <div class="space-y-3 text-xs border-b border-white/10 pb-6 mb-6">
+              <div class="flex justify-between text-sanctuary-sage">
+                <span>Diárias (<span id="summary-nights">2</span>x R$ 1.450)</span>
+                <span class="text-white font-mono" id="summary-base">R$ 2.900</span>
+              </div>
+              <div class="flex justify-between text-sanctuary-sage">
+                <span>Adicionais Selecionados</span>
+                <span class="text-white font-mono" id="summary-addons">R$ 0</span>
+              </div>
+              <div class="flex justify-between text-sanctuary-sage">
+                <span>Taxa de Preservação Eco</span>
+                <span class="text-emerald-400 font-mono">Incluso</span>
+              </div>
+            </div>
+
+            <div class="flex items-baseline justify-between mb-8">
+              <span class="text-xs uppercase tracking-wider text-sanctuary-sage font-medium">Valor Total</span>
+              <span class="font-serif text-3xl sm:text-4xl text-sanctuary-gold font-normal glow-gold" id="total-price">R$ 2.900</span>
+            </div>
+          </div>
+
+          <button onclick="confirmBooking()" class="w-full group relative inline-flex items-center justify-center gap-3 bg-sanctuary-gold text-sanctuary-950 font-bold text-xs uppercase tracking-[0.2em] rounded-full px-6 py-4 transition-all duration-500 hover:bg-sanctuary-gold-light hover:shadow-[0_0_30px_rgba(203,163,104,0.5)] active:scale-98">
+            <span>Solicitar Reserva Imediata</span>
+            <div class="w-7 h-7 rounded-full bg-sanctuary-950/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+              <i data-lucide="check" class="w-4 h-4 text-sanctuary-950"></i>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. FOOTER -->
+  <footer class="py-16 px-4 border-t border-white/10 relative z-10 bg-sanctuary-950">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-sanctuary-900 border border-sanctuary-gold/40 flex items-center justify-center text-sanctuary-gold">
+          <i data-lucide="trees" class="w-4 h-4"></i>
+        </div>
+        <span class="font-serif tracking-widest text-lg text-white">AURA SANCTUARY</span>
+      </div>
+
+      <div class="text-xs text-sanctuary-sage font-light text-center md:text-left">
+        &copy; 2026 AURA Eco-Cabanas. Todos os direitos reservados. Serra da Mantiqueira, Brasil.
+      </div>
+
+      <div class="flex items-center gap-6 text-xs text-sanctuary-sage">
+        <a href="#" class="hover:text-sanctuary-gold transition-colors">Instagram</a>
+        <a href="#" class="hover:text-sanctuary-gold transition-colors">Termos de Privacidade</a>
+        <a href="#" class="hover:text-sanctuary-gold transition-colors">Localização</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC (AUDIO SYNTHESIZER, GSAP & INTERACTIVES) -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Custom Cursor Movement
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+    if (cursorDot && cursorRing) {
+      window.addEventListener('mousemove', (e) => {
+        cursorDot.style.left = `${e.clientX}px`;
+        cursorDot.style.top = `${e.clientY}px`;
+        cursorRing.style.left = `${e.clientX}px`;
+        cursorRing.style.top = `${e.clientY}px`;
+      });
+    }
+
+    // GSAP Animations on Load
+    gsap.registerPlugin(ScrollTrigger);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Hero Timeline
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.2 } });
+      tl.to('#hero-title', { opacity: 1, y: 0, delay: 0.2 })
+        .to('#hero-subtitle', { opacity: 1, y: 0 }, '-=0.8')
+        .to('#hero-cta', { opacity: 1, y: 0 }, '-=0.8')
+        .to('#hero-metrics', { opacity: 1, y: 0 }, '-=0.6');
+
+      // Scroll Entry for Bento Cards
+      gsap.utils.toArray('.bento-card').forEach((card) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+          },
+          opacity: 0,
+          y: 40,
+          duration: 1,
+          ease: 'power2.out'
+        });
+      });
+    });
+
+    // ----------------------------------------------------
+    // WEB AUDIO API SYNTHESIZER (Nature Sounds)
+    // ----------------------------------------------------
+    let audioCtx = null;
+    let isAudioMasterOn = false;
+
+    // Sound Nodes
+    let fireGain = null;
+    let rainGain = null;
+    let windGain = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // --- 1. FIREPLACE NOISE ---
+        const fireBuffer = createNoiseBuffer(audioCtx, 2);
+        const fireSource = audioCtx.createBufferSource();
+        fireSource.buffer = fireBuffer;
+        fireSource.loop = true;
+
+        const fireFilter = audioCtx.createBiquadFilter();
+        fireFilter.type = 'bandpass';
+        fireFilter.frequency.value = 800;
+        fireFilter.Q.value = 1.5;
+
+        fireGain = audioCtx.createGain();
+        fireGain.gain.value = 0;
+
+        fireSource.connect(fireFilter);
+        fireFilter.connect(fireGain);
+        fireGain.connect(audioCtx.destination);
+        fireSource.start();
+
+        // --- 2. RAIN NOISE ---
+        const rainBuffer = createNoiseBuffer(audioCtx, 3);
+        const rainSource = audioCtx.createBufferSource();
+        rainSource.buffer = rainBuffer;
+        rainSource.loop = true;
+
+        const rainFilter = audioCtx.createBiquadFilter();
+        rainFilter.type = 'lowpass';
+        rainFilter.frequency.value = 1200;
+
+        rainGain = audioCtx.createGain();
+        rainGain.gain.value = 0;
+
+        rainSource.connect(rainFilter);
+        rainFilter.connect(rainGain);
+        rainGain.connect(audioCtx.destination);
+        rainSource.start();
+
+        // --- 3. WIND NOISE ---
+        const windBuffer = createNoiseBuffer(audioCtx, 4);
+        const windSource = audioCtx.createBufferSource();
+        windSource.buffer = windBuffer;
+        windSource.loop = true;
+
+        const windFilter = audioCtx.createBiquadFilter();
+        windFilter.type = 'lowpass';
+        windFilter.frequency.value = 400;
+
+        windGain = audioCtx.createGain();
+        windGain.gain.value = 0;
+
+        windSource.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(audioCtx.destination);
+        windSource.start();
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function createNoiseBuffer(ctx, durationSec) {
+      const bufferSize = ctx.sampleRate * durationSec;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    // Slider Event Handlers
+    const sliderFire = document.getElementById('slider-fire');
+    const sliderRain = document.getElementById('slider-rain');
+    const sliderWind = document.getElementById('slider-wind');
+
+    sliderFire.addEventListener('input', (e) => {
+      initAudioContext();
+      const val = e.target.value;
+      document.getElementById('fire-val').innerText = `${val}%`;
+      if (fireGain) fireGain.gain.setTargetAtTime(val / 200, audioCtx.currentTime, 0.1);
+      updateMasterSoundIcon();
+    });
+
+    sliderRain.addEventListener('input', (e) => {
+      initAudioContext();
+      const val = e.target.value;
+      document.getElementById('rain-val').innerText = `${val}%`;
+      if (rainGain) rainGain.gain.setTargetAtTime(val / 200, audioCtx.currentTime, 0.1);
+      updateMasterSoundIcon();
+    });
+
+    sliderWind.addEventListener('input', (e) => {
+      initAudioContext();
+      const val = e.target.value;
+      document.getElementById('wind-val').innerText = `${val}%`;
+      if (windGain) windGain.gain.setTargetAtTime(val / 200, audioCtx.currentTime, 0.1);
+      updateMasterSoundIcon();
+    });
+
+    function setSoundPreset(fire, rain, wind) {
+      initAudioContext();
+      sliderFire.value = fire;
+      sliderRain.value = rain;
+      sliderWind.value = wind;
+
+      document.getElementById('fire-val').innerText = `${fire}%`;
+      document.getElementById('rain-val').innerText = `${rain}%`;
+      document.getElementById('wind-val').innerText = `${wind}%`;
+
+      if (fireGain) fireGain.gain.setTargetAtTime(fire / 200, audioCtx.currentTime, 0.1);
+      if (rainGain) rainGain.gain.setTargetAtTime(rain / 200, audioCtx.currentTime, 0.1);
+      if (windGain) windGain.gain.setTargetAtTime(wind / 200, audioCtx.currentTime, 0.1);
+
+      updateMasterSoundIcon();
+    }
+
+    const soundMasterBtn = document.getElementById('sound-master-btn');
+    soundMasterBtn.addEventListener('click', () => {
+      initAudioContext();
+      const totalVol = parseInt(sliderFire.value) + parseInt(sliderRain.value) + parseInt(sliderWind.value);
+      if (totalVol > 0) {
+        setSoundPreset(0, 0, 0);
+      } else {
+        setSoundPreset(60, 40, 30);
+      }
+    });
+
+    function updateMasterSoundIcon() {
+      const soundIcon = document.getElementById('sound-icon');
+      const totalVol = parseInt(sliderFire.value) + parseInt(sliderRain.value) + parseInt(sliderWind.value);
+      if (totalVol > 0) {
+        soundIcon.setAttribute('data-lucide', 'volume-2');
+        soundMasterBtn.classList.add('text-sanctuary-gold', 'border-sanctuary-gold');
+      } else {
+        soundIcon.setAttribute('data-lucide', 'volume-x');
+        soundMasterBtn.classList.remove('text-sanctuary-gold', 'border-sanctuary-gold');
+      }
+      lucide.createIcons();
+    }
+
+    // ----------------------------------------------------
+    // BOOKING CALCULATOR LOGIC
+    // ----------------------------------------------------
+    let currentNights = 2;
+    const NIGHT_PRICE = 1450;
+
+    function updateNights(delta) {
+      currentNights = Math.max(2, currentNights + delta);
+      document.getElementById('nights-display').innerText = currentNights;
+      document.getElementById('summary-nights').innerText = currentNights;
+      calculateTotal();
+    }
+
+    function calculateTotal() {
+      const baseTotal = currentNights * NIGHT_PRICE;
+      let addonsTotal = 0;
+
+      if (document.getElementById('addon-dinner').checked) addonsTotal += 580;
+      if (document.getElementById('addon-massage').checked) addonsTotal += 420;
+      if (document.getElementById('addon-wine').checked) addonsTotal += 690;
+
+      const grandTotal = baseTotal + addonsTotal;
+
+      document.getElementById('summary-base').innerText = `R$ ${baseTotal.toLocaleString('pt-BR')}`;
+      document.getElementById('summary-addons').innerText = `R$ ${addonsTotal.toLocaleString('pt-BR')}`;
+      document.getElementById('total-price').innerText = `R$ ${grandTotal.toLocaleString('pt-BR')}`;
+    }
+
+    function confirmBooking() {
+      alert(`✨ Pedido de reserva simulado.\n\nEstadia: ${currentNights} noites em AURA Sanctuary.\nTotal: ${document.getElementById('total-price').innerText}\n\nDemonstração: nada foi enviado.`);
+    }
+  </script>
+</body>
+</html>
