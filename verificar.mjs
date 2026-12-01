@@ -21,9 +21,12 @@ const decodificar = (s) => s
   .replace(/(?:%[0-9a-f]{2})+/gi, (t) => { try { return decodeURIComponent(t) } catch { return t } })
   .replace(/\\u([0-9a-f]{4})/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
 
-const termos = process.argv[2]
+const linhasDeTermos = process.argv[2]
   ? readFileSync(process.argv[2], 'utf8').split(/\r?\n/).map((t) => t.trim()).filter((t) => t && !t.startsWith('#'))
   : []
+// "@pasta/ termo" libera o termo só dentro da pasta (ex.: destino turístico que é conteúdo do modelo).
+const excecoes = linhasDeTermos.flatMap((l) => { const m = l.match(/^@(\S+\/)\s+(.+)$/); return m ? [{ pasta: m[1], termo: m[2] }] : [] })
+const termos = linhasDeTermos.filter((l) => !l.startsWith('@'))
 
 const arquivos = []
 ;(function andar(dir) {
@@ -41,7 +44,8 @@ if (!termos.length) falhas.push('sem arquivo de termos (ou vazio): nada garante 
 for (const arquivo of arquivos) {
   const nome = relative(raiz, arquivo).replaceAll('\\', '/')
   const falha = (linha, motivo) => falhas.push(`${nome}:${linha} ${motivo}`)
-  for (const termo of termos) if (plano(nome).includes(plano(termo))) falha(0, `termo real no nome do arquivo: ${termo}`)
+  const valem = termos.filter((t) => !excecoes.some((e) => nome.startsWith(e.pasta) && plano(e.termo) === plano(t)))
+  for (const termo of valem) if (plano(nome).includes(plano(termo))) falha(0, `termo real no nome do arquivo: ${termo}`)
   if (/\.bak|docker-compose/i.test(nome)) falha(0, 'arquivo que nao deve ser publicado')
   // O verificador e o teste dele citam os padroes que procuram.
   if (nome === 'verificar.mjs' || nome === 'verificar.test.mjs') continue
@@ -55,7 +59,7 @@ for (const arquivo of arquivos) {
   const formas = (s) => [plano(s), plano(decodificar(s))]
   const porLinha = linhas.map(formas)
   const inteiro = formas(texto)
-  for (const termo of termos) {
+  for (const termo of valem) {
     const alvo = plano(termo)
     const achadas = porLinha.flatMap((f, i) => (f.some((l) => l.includes(alvo)) ? [i + 1] : []))
     for (const linha of achadas) falha(linha, `termo real: ${termo}`)

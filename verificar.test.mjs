@@ -16,7 +16,10 @@ function rodar(arquivos, { termos = ['Zebulon Real'] } = {}) {
   const repo = join(base, 'repo')
   mkdirSync(repo)
   copyFileSync(join(aqui, 'verificar.mjs'), join(repo, 'verificar.mjs'))
-  for (const [nome, conteudo] of Object.entries({ 'index.html': pagina(), ...arquivos })) writeFileSync(join(repo, nome), conteudo)
+  for (const [nome, conteudo] of Object.entries({ 'index.html': pagina(), ...arquivos })) {
+    mkdirSync(dirname(join(repo, nome)), { recursive: true })
+    writeFileSync(join(repo, nome), conteudo)
+  }
   const args = [join(repo, 'verificar.mjs')]
   if (termos) { writeFileSync(join(base, 'termos.txt'), termos.join('\n')); args.push(join(base, 'termos.txt')) }
   const r = spawnSync(process.execPath, args, { encoding: 'utf8' })
@@ -51,3 +54,11 @@ for (const envio of ['<form></form>', '<button formaction="//x.example">b</butto
 test('imagem com EXIF e barrada', () => barra({ 'f.jpg': Buffer.from('\xff\xd8\xff\xe1\x00\x10Exif\x00\x00GPS', 'latin1') }))
 test('imagem com texto PNG e barrada', () => barra({ 'f.png': Buffer.from('\x89PNG\r\n\x1a\n\x00\x00\x00\x05tEXtAutor', 'latin1') }))
 test('imagem sem metadados passa', () => passa({ 'f.jpg': Buffer.from('\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01', 'latin1') }))
+
+// Linha "@pasta/ termo" no arquivo de termos libera o termo so dentro daquela pasta.
+const comExcecao = { termos: ['Zebulon Real', '@turismo/ Zebulon Real'] }
+test('excecao libera o termo dentro da pasta, no texto e no nome', () => assert.equal(rodar({ 'turismo/zebulon-real.txt': 'ir a Zebulon Real', 'turismo/zebulon real.jpg': 'x' }, comExcecao).codigo, 0))
+test('excecao nao vale fora da pasta', () => barra({ 'nota.txt': 'Zebulon Real' }, comExcecao))
+test('excecao nao vale em pasta de nome parecido', () => barra({ 'turismo-2/nota.txt': 'Zebulon Real' }, comExcecao))
+test('excecao de um termo nao libera outro', () => barra({ 'turismo/nota.txt': 'Outro Nome' }, { termos: ['Zebulon Real', 'Outro Nome', '@turismo/ Zebulon Real'] }))
+test('so com excecoes e como sem termos', () => barra({}, { termos: ['@turismo/ Zebulon Real'] }))
