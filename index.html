@@ -11,82 +11,212 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body { background: #0A0B0D; color: #F4F1EB; font: 400 16px/1.6 Inter, system-ui, sans-serif; }
-    main { max-width: 960px; margin: 0 auto; padding: 56px 20px 96px; }
-    h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.15; }
+    main { max-width: 1160px; margin: 0 auto; padding: 56px 20px 96px; }
+    h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.15; }
     h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
-    .lead { max-width: 60ch; margin-top: 16px; color: #c9c6c0; }
-    ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px; list-style: none; }
-    a.cartao { display: block; height: 100%; padding: 24px; border: 1px solid #2a2d33; border-radius: 12px; color: inherit; text-decoration: none; }
-    a.cartao:hover, a.cartao:focus-visible { border-color: #22D3EE; outline: none; }
+    .lead { max-width: 62ch; margin-top: 16px; color: #c9c6c0; }
+    .cats { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; margin: 32px -20px 0; padding: 12px 20px; background: rgba(10,11,13,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #1c1f24; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cats a { flex: none; padding: 8px 14px; border: 1px solid #2a2d33; border-radius: 999px; color: #F4F1EB; font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .cats a:hover, .cats a:focus-visible, .cats a[aria-current] { border-color: #22D3EE; color: #22D3EE; outline: none; }
+    .cats span, h2 span { color: #8f8c86; font-weight: 400; }
+    section { margin-top: 56px; }
+    .cab { display: grid; gap: 6px; max-width: 70ch; }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+    .cab p { color: #c9c6c0; }
+    ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 24px; list-style: none; }
+    a.cartao { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #2a2d33; border-radius: 14px; background: #101216; color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+    a.cartao:hover, a.cartao:focus-visible { border-color: #22D3EE; transform: translateY(-2px); outline: none; }
+    a.cartao img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #16191e; border-bottom: 1px solid #1c1f24; }
+    .txt { padding: 18px 20px 22px; }
     .ramo { color: #22D3EE; font-size: .8rem; font-weight: 500; }
-    h2 { margin: 8px 0; font-size: 1.35rem; }
-    .cartao p:last-child { color: #c9c6c0; font-size: .95rem; }
-    [data-demo-aviso] { margin-top: 40px; color: #8f8c86; font-size: .85rem; }
+    h3 { margin: 6px 0; font-size: 1.25rem; }
+    .txt p:last-child { color: #c9c6c0; font-size: .93rem; }
+    .extra { margin-top: 16px; }
+    .extra a { color: #22D3EE; }
+    @media (prefers-reduced-motion: reduce) { a.cartao { transition: none; } a.cartao:hover { transform: none; } }
+    [data-demo-aviso] { margin-top: 56px; color: #8f8c86; font-size: .85rem; }
   </style>
 </head>
 <body>
   <main>
     <h1>Biblioteca de templates</h1>
-    <p class="lead">Modelos de sites e páginas de destino da GDS Frame, para ver funcionando e adaptar ao seu negócio.</p>
-    <ul>
-      <li><a class="cartao" href="odonto/">
-        <p class="ramo">Odontologia</p>
-        <h2>Clínica Sorriso Exemplo</h2>
-        <p>Consultório de família: tratamentos, localização, dúvidas e agendamento.</p>
-      </a></li>
-      <li><a class="cartao" href="fisio/">
-        <p class="ramo">Fisioterapia</p>
-        <h2>Fisioterapia Exemplo</h2>
-        <p>Clínica com especialidades, depoimentos, galeria e perguntas frequentes.</p>
-      </a></li>
-      <li><a class="cartao" href="cabana/">
-        <p class="ramo">Hospedagem</p>
-        <h2>AURA Eco-Cabana</h2>
-        <p>Refúgio para casais, com animações e simulador de reserva.</p>
-      </a></li>
-      <li><a class="cartao" href="turismo/">
-        <p class="ramo">Agência de viagens</p>
-        <h2>Rumo Exemplo Viagens</h2>
-        <p>Pacotes com filtros, página de cada viagem, passeios e reserva pelo WhatsApp.</p>
-      </a></li>
-      <li><a class="cartao" href="restaurante/">
-        <p class="ramo">Hamburgueria</p>
-        <h2>Burger Exemplo</h2>
-        <p>Página da casa e cardápio de mesa com pizza personalizada e carrinho.</p>
-      </a></li>
-      <li><a class="cartao" href="chinesa/">
-        <p class="ramo">Restaurante chinês</p>
-        <h2>Lanterna Exemplo</h2>
-        <p>Landing cinematográfica: pratos com profundidade, capítulo do wok guiado pelo scroll e sacola.</p>
-      </a></li>
-      <li><a class="cartao" href="loja/">
-        <p class="ramo">Loja</p>
-        <h2>Perfumaria Exemplo</h2>
-        <p>Vitrine, catálogo com filtros, páginas de produto e pedido pelo WhatsApp.</p>
-      </a></li>
-      <li><a class="cartao" href="barbearia/">
-        <p class="ramo">Barbearia</p>
-        <h2>Barbearia Exemplo</h2>
-        <p>Serviços, equipe, clube de assinatura e localização.</p>
-      </a></li>
-      <li><a class="cartao" href="petshop/">
-        <p class="ramo">Pet shop</p>
-        <h2>Pet Heróis Exemplo</h2>
-        <p>Banho, tosa, creche e hospedagem em estilo de história em quadrinhos.</p>
-      </a></li>
-      <li><a class="cartao" href="celulares/">
-        <p class="ramo">Assistência técnica</p>
-        <h2>Conserta Cel Exemplo</h2>
-        <p>Orçamento em passos e vitrine, em português e espanhol.</p>
-      </a></li>
-      <li><a class="cartao" href="walkin/">
-        <p class="ramo">Walk-in · 6 modelos</p>
-        <h2>Entre no lugar</h2>
-        <p>Academia, barbearia, residencial, casa de chá, galeria e padaria em que a rolagem caminha pelo espaço.</p>
-      </a></li>
-    </ul>
+    <p class="lead">16 modelos de sites e páginas de destino da GDS Frame, separados pelo tipo de experiência. Abra, role e veja funcionando antes de adaptar ao seu negócio.</p>
+    <nav class="cats" aria-label="Categorias">
+      <a href="#estaticos">Estáticos <span>8</span></a>
+      <a href="#scroll">Scroll trigger <span>2</span></a>
+      <a href="#walkin">Walk-in <span>6</span></a>
+    </nav>
+    <section id="estaticos" aria-labelledby="t-estaticos">
+      <header class="cab">
+        <h2 id="t-estaticos">Estáticos <span>8</span></h2>
+        <p>Páginas leves, sem animação de rolagem. Carregam rápido em qualquer celular e são as mais fáceis de adaptar.</p>
+      </header>
+      <ul>
+        <li><a class="cartao" href="odonto/">
+          <img src="capas/odonto.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Odontologia</p>
+            <h3>Clínica Sorriso Exemplo</h3>
+            <p>Consultório de família: tratamentos, localização, dúvidas e agendamento.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="fisio/">
+          <img src="capas/fisio.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Fisioterapia</p>
+            <h3>Fisioterapia Exemplo</h3>
+            <p>Clínica com especialidades, depoimentos, galeria e perguntas frequentes.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="turismo/">
+          <img src="capas/turismo.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Agência de viagens</p>
+            <h3>Rumo Exemplo Viagens</h3>
+            <p>Pacotes com filtros, página de cada viagem, passeios e reserva pelo WhatsApp.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="restaurante/">
+          <img src="capas/restaurante.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Hamburgueria</p>
+            <h3>Burger Exemplo</h3>
+            <p>Página da casa e cardápio de mesa com pizza personalizada e carrinho.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="loja/">
+          <img src="capas/loja.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Loja</p>
+            <h3>Perfumaria Exemplo</h3>
+            <p>Vitrine, catálogo com filtros, páginas de produto e pedido pelo WhatsApp.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="barbearia/">
+          <img src="capas/barbearia.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Barbearia</p>
+            <h3>Barbearia Exemplo</h3>
+            <p>Serviços, equipe, clube de assinatura e localização.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="petshop/">
+          <img src="capas/petshop.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Pet shop</p>
+            <h3>Pet Heróis Exemplo</h3>
+            <p>Banho, tosa, creche e hospedagem em estilo de história em quadrinhos.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="celulares/">
+          <img src="capas/celulares.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Assistência técnica</p>
+            <h3>Conserta Cel Exemplo</h3>
+            <p>Orçamento em passos e vitrine, em português e espanhol.</p>
+          </div>
+        </a></li>
+      </ul>
+    </section>
+    <section id="scroll" aria-labelledby="t-scroll">
+      <header class="cab">
+        <h2 id="t-scroll">Scroll trigger <span>2</span></h2>
+        <p>A rolagem conduz a cena: elementos entram, giram e mudam de capítulo conforme o visitante desce.</p>
+      </header>
+      <ul>
+        <li><a class="cartao" href="cabana/">
+          <img src="capas/cabana.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Hospedagem</p>
+            <h3>AURA Eco-Cabana</h3>
+            <p>Refúgio para casais, com animações guiadas pela rolagem e simulador de reserva.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="chinesa/">
+          <img src="capas/chinesa.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Restaurante chinês</p>
+            <h3>Lanterna Exemplo</h3>
+            <p>Landing cinematográfica: pratos com profundidade, capítulo do wok guiado pelo scroll e sacola.</p>
+          </div>
+        </a></li>
+      </ul>
+    </section>
+    <section id="walkin" aria-labelledby="t-walkin">
+      <header class="cab">
+        <h2 id="t-walkin">Walk-in <span>6</span></h2>
+        <p>O visitante entra no lugar: a rolagem move a câmera da rua até o balcão, a cadeira ou a vista. Filmes de 6 a 18 MB, melhor com boa conexão.</p>
+      </header>
+      <ul>
+        <li><a class="cartao" href="walkin/academia/">
+          <img src="capas/walkin-academia.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Academia</p>
+            <h3>Forja Exemplo</h3>
+            <p>A câmera voa pelo salão, para nos planos e sobe para a vista de cima.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="walkin/barbearia/">
+          <img src="capas/walkin-barbearia.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Barbearia</p>
+            <h3>Navalha Exemplo</h3>
+            <p>Da calçada, pela porta, até a cadeira. Depois história, serviços e tabela de preços.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="walkin/torre/">
+          <img src="capas/walkin-torre.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Residencial</p>
+            <h3>Pico Exemplo</h3>
+            <p>Sobe de elevador do térreo à cobertura e ao rooftop, com andar e etiquetas.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="walkin/casa-de-cha/">
+          <img src="capas/walkin-casa-de-cha.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Casa de chá</p>
+            <h3>Kissa Exemplo</h3>
+            <p>Um filme curto entra pela viela e abre um slider de seis chás com pincelada.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="walkin/galeria/">
+          <img src="capas/walkin-galeria.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Galeria e loja</p>
+            <h3>Lanternas Exemplo</h3>
+            <p>Salão em 3D: caminhe, abra um quadro e monte a sacola.</p>
+          </div>
+        </a></li>
+        <li><a class="cartao" href="walkin/padaria/">
+          <img src="capas/walkin-padaria.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+          <div class="txt">
+            <p class="ramo">Padaria</p>
+            <h3>Fermento Exemplo</h3>
+            <p>Passeio livre entre ambientes, planta, interruptores de luz e forno, caixa de pedido.</p>
+          </div>
+        </a></li>
+      </ul>
+      <p class="extra"><a href="walkin/">Ver o catálogo walk-in</a></p>
+    </section>
     <p data-demo-aviso role="note">Página de demonstração. Negócio e contatos fictícios.</p>
   </main>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.cats a');
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+    })();
+  </script>
 </body>
 </html>
