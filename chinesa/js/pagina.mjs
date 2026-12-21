@@ -31,9 +31,13 @@ const animar = (el, quadros, opcoes) => (reduz ? null : el.animate(quadros, { fi
 // Mola para suavizar valores contínuos (mouse, scroll) dentro do rAF.
 class Mola {
   constructor(valor = 0, { stiffness = 100, damping = 20, mass = 1 } = {}) { Object.assign(this, { valor, alvo: valor, vel: 0, stiffness, damping, mass }) }
+  // Subpassos de no máximo 4ms: com dt grande (aba lenta, 20fps) o Euler explícito diverge.
   passo(dt) {
-    const a = (-this.stiffness * (this.valor - this.alvo) - this.damping * this.vel) / this.mass
-    this.vel += a * dt; this.valor += this.vel * dt
+    const n = Math.max(1, Math.ceil(dt / .004)), h = dt / n
+    for (let k = 0; k < n; k++) {
+      const a = (-this.stiffness * (this.valor - this.alvo) - this.damping * this.vel) / this.mass
+      this.vel += a * h; this.valor += this.vel * h
+    }
     return this.valor
   }
 }
