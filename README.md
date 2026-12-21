@@ -9,6 +9,7 @@ Modelos de sites e landing pages em HTML, CSS e JavaScript, sem build, publicado
 | `cabana/` | Hospedagem |
 | `turismo/` | Agência de viagens |
 | `restaurante/` | Hamburgueria |
+| `chinesa/` | Restaurante chinês |
 | `loja/` | Loja |
 | `barbearia/` | Barbearia |
 | `petshop/` | Pet shop |
