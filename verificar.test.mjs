@@ -1,7 +1,7 @@
 // node --test verificar.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -51,6 +51,14 @@ test('host fora da lista e barrado', () => barra({ 'a.html': pagina('<a href="ht
 for (const envio of ['<form></form>', '<button formaction="//x.example">b</button>', '<script>fetch("/x")</script>', '<script>navigator.sendBeacon("/x")</script>', '<script>new XMLHttpRequest()</script>']) {
   test(`envio ${envio} e barrado`, () => barra({ 'a.html': pagina(envio) }))
 }
+const csp = (conexao) => `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; ${conexao} img-src 'self'">`
+test('fetch passa em pagina com CSP connect-src self', () => passa({ 'a.html': pagina(`${csp("connect-src 'self';")}<script>fetch(new URL('v.mp4', location.href))</script>`) }))
+test('fetch com CSP que libera outro host e barrado', () => barra({ 'a.html': pagina(`${csp("connect-src 'self' https://x.example;")}<script>fetch('/x')</script>`) }))
+test('fetch com connect-src repetido e barrado', () => barra({ 'a.html': pagina(`${csp("connect-src https://x.example; connect-src 'self';")}<script>fetch('/x')</script>`) }))
+test('fetch fora de html segue barrado', () => barra({ 'a.html': pagina(csp("connect-src 'self';")), 'a.js': 'fetch("/x")' }))
+test('CSP nao libera sendBeacon', () => barra({ 'a.html': pagina(`${csp("connect-src 'self';")}<script>navigator.sendBeacon("/x")</script>`) }))
+test('biblioteca do npm com hash conhecido passa', () => passa({ 'v/lib.js': readFileSync(join(aqui, 'walkin/vendor/three.module.min.js')) }))
+test('biblioteca alterada e barrada', () => barra({ 'v/lib.js': Buffer.concat([readFileSync(join(aqui, 'walkin/vendor/three.module.min.js')), Buffer.from('\n')]) }))
 test('imagem com EXIF e barrada', () => barra({ 'f.jpg': Buffer.from('\xff\xd8\xff\xe1\x00\x10Exif\x00\x00GPS', 'latin1') }))
 test('imagem com texto PNG e barrada', () => barra({ 'f.png': Buffer.from('\x89PNG\r\n\x1a\n\x00\x00\x00\x05tEXtAutor', 'latin1') }))
 test('imagem sem metadados passa', () => passa({ 'f.jpg': Buffer.from('\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01', 'latin1') }))
