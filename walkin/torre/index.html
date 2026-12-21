@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:">
-<style>[data-demo-aviso]{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 24px);padding:6px 12px;border-radius:999px;background:rgba(10,10,10,.72);color:#e9e6df;font:500 11px/1.3 system-ui,sans-serif;text-align:center;pointer-events:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}[data-demo-aviso] a{color:inherit}[data-demo-aviso] .gds-curto,[data-demo-aviso].gds-min .gds-longo{display:none}[data-demo-aviso].gds-min .gds-curto{display:inline}[data-demo-aviso].gds-min{bottom:6px;padding:3px 10px;font-size:10px;opacity:.8}@media (max-width:600px){[data-demo-aviso]{bottom:6px;padding:3px 10px;font-size:10px;white-space:nowrap}[data-demo-aviso] .gds-longo{display:none}[data-demo-aviso] .gds-curto{display:inline}}.gds-sem-js{position:relative;z-index:2147482000;max-width:720px;margin:0 auto;padding:96px 20px;background:#111;color:#eee;font:16px/1.6 system-ui,sans-serif}.gds-sem-js h2{margin:24px 0 8px}@media (max-width:600px){[data-demo-aviso]{bottom:auto;top:66px}}</style>
+<style>[data-demo-aviso]{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 24px);padding:6px 12px;border-radius:999px;background:rgba(10,10,10,.72);color:#e9e6df;font:500 11px/1.3 system-ui,sans-serif;text-align:center;pointer-events:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}[data-demo-aviso] a{color:inherit}[data-demo-aviso] .gds-curto,[data-demo-aviso].gds-min .gds-longo{display:none}[data-demo-aviso].gds-min .gds-curto{display:inline}[data-demo-aviso].gds-min{bottom:6px;padding:3px 10px;font-size:10px;opacity:.8}@media (max-width:600px){[data-demo-aviso]{bottom:6px;padding:3px 10px;font-size:10px;white-space:nowrap}[data-demo-aviso] .gds-longo{display:none}[data-demo-aviso] .gds-curto{display:inline}}.gds-sem-js{position:relative;z-index:2147482000;max-width:720px;margin:0 auto;padding:96px 20px;background:#111;color:#eee;font:16px/1.6 system-ui,sans-serif}.gds-sem-js h2{margin:24px 0 8px}@media (max-width:600px){[data-demo-aviso],[data-demo-aviso].gds-min{bottom:auto;top:66px}}</style>
 
 <title>Pico Exemplo · Residências</title>
 <link rel="icon" href="data:,">
@@ -422,7 +422,7 @@ function render(t){
   for(const el of [hero,dots,explore]){el.style.opacity=(el===hero?(1-hk):(1-hk)*ie).toFixed(3);el.style.filter=hk>0?`blur(${(8*hk).toFixed(2)}px)`:'none';el.style.transform=`translateY(${(-30*hk+(el===hero?0:(1-ie)*16)).toFixed(1)}px)`;el.style.pointerEvents=hk>.5?'none':''}
   // level counter
   const lv=levelAt(t);
-  rollSm(t<8.1?'NÍVEL DO VALE':'NÍVEL DO CUME', t>=lastT);
+  rollSm(t<8.1?'NO VALE':'NO CUME', t>=lastT);
   counter.classList.toggle('big-on',t>=1.7);
   cWord.textContent=lv===null?'TÉRREO':'ANDAR';
   if(lv===null)rollNum('FLOOR'.length&&'', t>=lastT); else rollNum(pad(lv), (lastLevel===null||lv>=lastLevel));
