@@ -1,0 +1,2 @@
+Filme, fotos e base do código: repositório Motionsites-AI/ghost-gallery no GitHub, licença MIT (texto em ../../LICENSE-MotionSites.txt).
+Copyright (c) 2026 MotionSites. Adaptação para PT-BR e marca fictícia: GDS Frame.

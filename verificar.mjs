@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 
 const raiz = dirname(fileURLToPath(import.meta.url))
 const FICTICIO = '5500000000000'
@@ -9,6 +10,19 @@ const HOSTS = new Set([
   'fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 'cdnjs.cloudflare.com', 'cdn.tailwindcss.com',
   'images.unsplash.com', 'schema.org', 'www.w3.org', 'wa.me', 'demos.gds-frame.com',
 ])
+// Bibliotecas de terceiros copiadas do npm sem alteração (sha256 do arquivo publicado). Só estas pulam a leitura de conteúdo.
+const BIBLIOTECAS = new Map([
+  ['07ccf31d127803dd1cca1208bbfd0983b21f795cb0d2b80687a7ec6bdb391219', 'mp4box@0.5.2/dist/mp4box.all.min.js'],
+  ['b2958f142f832f0d5e547cdef77e6fadfce16bea60982fc8bbf50395a2439df8', 'lenis@1.1.13/dist/lenis.min.js'],
+  ['3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6', 'three@0.160.0/build/three.module.min.js'],
+])
+// fetch() só passa em página cuja CSP prende a conexão ao próprio domínio (connect-src 'self' e nada mais).
+const cspLocal = (html) => {
+  const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/)?.[1] ?? ''
+  const diretivas = csp.split(';').map((d) => d.trim().split(/\s+/))
+  const conexao = diretivas.filter((d) => d[0] === 'connect-src')
+  return conexao.length === 1 && conexao[0].length === 2 && conexao[0][1] === "'self'"
+}
 const BINARIO = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|pdf|mp4|webm|mp3|zip)$/i
 
 const plano = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ')
@@ -51,6 +65,7 @@ for (const arquivo of arquivos) {
   if (nome === 'verificar.mjs' || nome === 'verificar.test.mjs') continue
 
   const bytes = readFileSync(arquivo)
+  if (BIBLIOTECAS.has(createHash('sha256').update(bytes).digest('hex'))) continue
   const binario = BINARIO.test(nome) || bytes.includes(0)
   const texto = bytes.toString('utf8')
   const linhaDe = (indice) => texto.slice(0, indice).split('\n').length
@@ -89,7 +104,11 @@ for (const arquivo of arquivos) {
   for (const m of texto.matchAll(/(?:https?:\/\/|["'(=]\s*\/\/)([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi)) {
     if (!HOSTS.has(m[1].toLowerCase())) falha(linhaDe(m.index), `endereco fora da lista: ${m[1]}`)
   }
-  for (const m of texto.matchAll(/<form\b|\bformaction\s*=|\bfetch\s*\(|XMLHttpRequest|sendBeacon/gi)) falha(linhaDe(m.index), `pode enviar dados: ${m[0]}`)
+  const fetchLocal = /\.html$/i.test(nome) && cspLocal(texto)
+  for (const m of texto.matchAll(/<form\b|\bformaction\s*=|\bfetch\s*\(|XMLHttpRequest|sendBeacon/gi)) {
+    if (fetchLocal && /^fetch/i.test(m[0])) continue
+    falha(linhaDe(m.index), `pode enviar dados: ${m[0]}`)
+  }
 
   if (!/\.(html|css)$/i.test(nome)) continue
   const locais = [
