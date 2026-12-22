@@ -25,10 +25,10 @@ h3 { font-family: "Bodoni Moda", Kalnia, Georgia, serif; font-weight: 400; font-
 .lugar { position: absolute; touch-action: pan-y }
 .palco .lugar { cursor: grab }
 .palco .lugar:active { cursor: grabbing }
-.reserva { visibility: hidden }
-.sem-palco .reserva, html:not(.js) .reserva { visibility: visible }
+/* o frasco em imagem segura o lugar até o palco ligar */
+.palco .reserva, .js:not(.sem-palco) .reserva-foto { visibility: hidden }
 .sem-palco #palco, html:not(.js) :is([data-borrifar], .escolha, [data-levar], [data-levar-gravado]) { display: none }
-.lugar .reserva { height: 142%; width: auto; max-width: none; position: absolute; left: 50%; bottom: -17%; translate: -50% 0 }
+.lugar .reserva { height: 169%; width: auto; max-width: none; position: absolute; left: 50%; bottom: -17%; translate: -50% 0 }
 .reserva-foto { position: absolute; right: 0; top: 0; width: 66%; height: 100%; object-fit: cover; z-index: -1; -webkit-mask: radial-gradient(60% 56% at 60% 46%, #000 48%, #0000); mask: radial-gradient(60% 56% at 60% 46%, #000 48%, #0000) }
 
 .botao { display: inline-flex; gap: .3em; white-space: nowrap; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border: 1px solid var(--tinta); border-radius: 3px; background: var(--tinta); color: var(--fundo); text-decoration: none; font-weight: 500; transition: scale .18s ease, background-color .2s, color .2s }

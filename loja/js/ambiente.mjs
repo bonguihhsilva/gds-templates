@@ -182,7 +182,7 @@ export function criarAmbiente(tela, { perfume, pequeno = false, dprMax = 1.5 } =
     const baixo = yBase + .34 * un, y0 = baixo - ly
     if (x0 > W || x0 + lx < 0 || y0 > H || baixo < 0) return
     const q = [x0 / W, 1 - baixo / H, lx / W, ly / H]
-    const w = Math.max(8, Math.min(1400, Math.round(lx * Math.max(dpr, 1.6) * escala / 16) * 16)), h = Math.round(w * JY / JX)
+    const w = Math.max(8, Math.min(1400, Math.round(lx * Math.max(dpr, 1.6) * Math.max(.7, escala) / 16) * 16)), h = Math.round(w * JY / JX)
     if (!vidros[i] || vidros[i].w !== w) { vidros[i]?.solta(); vidros[i] = cor8(w, h) }
     gl.disable(gl.BLEND)
     let u = usar(P.fra, vidros[i])
@@ -247,12 +247,14 @@ export function criarAmbiente(tela, { perfume, pequeno = false, dprMax = 1.5 } =
   }
 
   // Laço com resolução que se ajusta ao aparelho --------------------------
-  let rodando = false, antes = 0, lento = 0, quadro = null
+  let rodando = false, antes = 0, lento = 16, subidas = 0, quadro = null
   function laco(agora) {
     if (!rodando) return
     requestAnimationFrame(laco)
     const dt = Math.min(.034, Math.max(.001, (agora - antes) / 1000)); const real = agora - antes; antes = agora
-    if (real < 200) { lento += (real - lento) * .06; if (lento > 24 && escala > .5) { escala = Math.max(.5, escala - .14); lento = 17 } }
+    if (real < 200) { lento += (real - lento) * .06; if (lento > 24 && escala > .5) { escala = Math.max(.5, escala - .14); lento = 17 }
+      // engasgo passageiro não condena a página à resolução baixa
+      else if (lento < 11 && escala < 1 && subidas < 3) { escala = Math.min(1, escala + .28); subidas++; lento = 17 } }
     quadro?.(dt); passo(dt); desenhar()
   }
   tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); rodando = false; tela.dispatchEvent(new CustomEvent('palco-perdido')) })
