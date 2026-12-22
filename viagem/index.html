@@ -262,24 +262,20 @@
     <!-- ROTEIRO: capítulo com scroll ------------------------------------- -->
     <section id="roteiro" class="roteiro">
       <div class="roteiro-sticky">
-        <div class="roteiro-texto">
-          <h2 class="roteiro-titulo">Seus dias em <span data-nome>Noronha</span></h2>
-          <div class="roteiro-numero" aria-hidden="true"><span>Dia 1</span></div>
-          <div class="roteiro-etapa" aria-live="polite"><p class="roteiro-data"></p><h3></h3><p></p></div>
-        </div>
-        <div class="roteiro-palco">
-          <svg class="dial" viewBox="0 0 600 600" aria-hidden="true">
-            <g class="dial-ticks"></g>
-            <circle class="dial-trilha" cx="300" cy="300" r="268" pathLength="360"/>
-            <circle class="dial-arco" cx="300" cy="300" r="268" pathLength="360"/>
-          </svg>
-          <div class="roteiro-fotos" aria-hidden="true"></div>
-          <div class="dial-botoes" role="group" aria-label="Ir para o dia"></div>
-          <div class="aviao" aria-hidden="true"><img src="img/aviao.webp" alt="" width="300" height="300" loading="lazy"></div>
+        <header class="roteiro-topo">
+          <div><h2>Seus dias em <span data-nome>Noronha</span></h2><p class="roteiro-nota"></p></div>
+          <div class="roteiro-botoes" role="group" aria-label="Ir para o dia"></div>
+        </header>
+        <!-- A rolagem empurra os dias para o lado. Com movimento reduzido, viram uma lista. -->
+        <div class="roteiro-pista">
+          <div class="roteiro-trilho">
+            <svg class="rota" aria-hidden="true"><path/><g></g></svg>
+            <svg class="rota rota-feita" aria-hidden="true"><path/></svg>
+            <ol class="roteiro-dias"></ol>
+          </div>
+          <img class="aviao" src="img/aviao.webp" alt="" width="300" height="300">
         </div>
       </div>
-      <!-- Com movimento reduzido, os dias aparecem em lista. -->
-      <ol class="roteiro-lista"></ol>
     </section>
 
     <!-- BILHETE ---------------------------------------------------------- -->

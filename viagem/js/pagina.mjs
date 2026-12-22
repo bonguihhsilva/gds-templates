@@ -302,88 +302,110 @@ $$('[data-passeio]').forEach((b) => b.addEventListener('click', () => {
 
 // --------------------------------------------------------------- ROTEIRO
 const secRoteiro = $('#roteiro')
-const capitulo = { prog: new Mola(0, { stiffness: 120, damping: 26, mass: .4 }), etapa: -1, paradas: [], fotos: [] }
-const VOLTA_DIAL = 300 // graus percorridos pelo avião entre a chegada e a volta
+const trilho = $('.roteiro-trilho')
+const capitulo = { prog: new Mola(0, { stiffness: 120, damping: 26, mass: .4 }), etapa: -1, dias: [], passo: 1, largura: 1, cume: 0, queda: 0 }
 const rotuloDia = (p) => (p.ate > p.de ? `Dias ${p.de} ${p.ate - p.de === 1 ? 'e' : 'a'} ${p.ate}` : `Dia ${p.de}`)
 const dataDaParada = (p) => {
-  if (!V.noites(viagem)) return 'Exemplo com 5 noites. Marque sua data para ver os dias certos.'
+  if (!V.noites(viagem)) return ''
   const de = V.dataCurta(V.somarDias(viagem.ida, p.de - 1))
   return p.ate > p.de ? `${de} ${p.ate - p.de === 1 ? 'e' : 'a'} ${V.dataCurta(V.somarDias(viagem.ida, p.ate - 1))}` : de
 }
 const imagemDaParada = (p) => (p.tipo === 'passeio' ? `img/p-${p.id}.webp` : p.tipo === 'livre' ? `img/vista-${viagem.destino}.webp` : p.tipo === 'volta' ? 'img/mala-fechada.webp' : `img/${viagem.destino}.webp`)
-if (!reduz) {
-  secRoteiro.classList.add('is-scroll')
-  for (let i = 0; i < 72; i++) {
-    const ang = (i / 72) * Math.PI * 2, maior = i % 6 === 0, r1 = maior ? 236 : 243, r2 = 252
-    const linha = document.createElementNS('http://www.w3.org/2000/svg', 'line')
-    Object.entries({ x1: 300 + Math.cos(ang) * r1, y1: 300 + Math.sin(ang) * r1, x2: 300 + Math.cos(ang) * r2, y2: 300 + Math.sin(ang) * r2 }).forEach(([k, v]) => linha.setAttribute(k, v.toFixed(2)))
-    if (maior) linha.classList.add('maior')
-    $('.dial-ticks').append(linha)
-  }
+if (!reduz) secRoteiro.classList.add('is-scroll')
+function irParaDia(i) {
+  const topo = secRoteiro.getBoundingClientRect().top + scrollY
+  scrollTo({ top: topo + mix(.05, .95, i / (capitulo.dias.length - 1)) * (secRoteiro.offsetHeight - innerHeight), behavior: 'smooth' })
 }
-const inicioDe = (i, n) => i / (n - 1)
 function pintarRoteiro() {
-  const paradas = capitulo.paradas = V.roteiro(viagem)
-  const n = paradas.length
-  secRoteiro.style.setProperty('--paradas', n)
-  capitulo.fotos = paradas.map((p) => criar('img', { src: imagemDaParada(p), alt: '', loading: 'lazy', className: p.tipo === 'livre' ? 'redonda' : '' }))
-  $('.roteiro-fotos').replaceChildren(...capitulo.fotos)
-  $('.dial-botoes').replaceChildren(...paradas.map((p, i) => {
-    const ang = (-90 + inicioDe(i, n) * VOLTA_DIAL) * Math.PI / 180
+  const paradas = V.roteiro(viagem)
+  secRoteiro.style.setProperty('--paradas', paradas.length)
+  $('.roteiro-nota').textContent = V.noites(viagem) ? '' : 'Exemplo com 5 noites. Marque sua data para ver os dias certos.'
+  capitulo.dias = paradas.map((p) => {
+    const foto = criar('div', { className: 'foto' }, criar('img', { src: imagemDaParada(p), alt: '', className: p.tipo === 'livre' ? 'postal' : '' }))
+    const nome = criar('b', { textContent: rotuloDia(p) })
+    const li = criar('li', {}, foto, nome, criar('time', { textContent: dataDaParada(p) }), criar('h3', { textContent: p.titulo }), criar('p', { textContent: p.texto }))
+    return { li, foto, nome }
+  })
+  $('.roteiro-dias').replaceChildren(...capitulo.dias.map((d) => d.li))
+  $('.roteiro-botoes').replaceChildren(...paradas.map((p, i) => {
     const b = criar('button', { type: 'button', textContent: p.de })
     b.setAttribute('aria-label', `${rotuloDia(p)}: ${p.titulo}`)
-    b.style.left = `${50 + Math.cos(ang) * 44.67}%`; b.style.top = `${50 + Math.sin(ang) * 44.67}%`
-    b.addEventListener('click', () => {
-      const topo = secRoteiro.getBoundingClientRect().top + scrollY
-      scrollTo({ top: topo + mix(.05, .95, inicioDe(i, n)) * (secRoteiro.offsetHeight - innerHeight), behavior: 'smooth' })
-    })
+    b.addEventListener('click', () => irParaDia(i))
     return b
   }))
-  $('.roteiro-lista').replaceChildren(...paradas.map((p) => criar('li', {}, criar('img', { src: imagemDaParada(p), alt: '', loading: 'lazy' }), criar('b', { textContent: rotuloDia(p) }), criar('h3', { textContent: p.titulo }), criar('p', { textContent: p.texto }))))
   capitulo.etapa = -1
+  medirRota()
 }
-function trocarEtapa(i) {
-  if (i === capitulo.etapa) return
-  const desce = i > capitulo.etapa, primeira = capitulo.etapa < 0
-  capitulo.etapa = i
-  const p = capitulo.paradas[i]
-  const caixa = $('.roteiro-numero')
-  const velhos = $$('span', caixa), velho = velhos.pop()
-  velhos.forEach((s) => s.remove())
-  const novo = criar('span', { textContent: rotuloDia(p) })
-  caixa.append(novo)
-  // "Dias 10 a 12" é mais comprido que "Dia 1": encolhe até caber na coluna.
-  if (novo.offsetWidth > caixa.offsetWidth) novo.style.fontSize = `${parseFloat(getComputedStyle(novo).fontSize) * caixa.offsetWidth / novo.offsetWidth}px`
-  if (primeira) velho?.remove()
-  else {
-    animar(novo, [{ transform: `translateY(${desce ? 110 : -110}%)` }, { transform: 'none' }], { duration: 650, easing: EASE })
-    const s = animar(velho, [{ transform: 'none' }, { transform: `translateY(${desce ? -110 : 110}%)` }], { duration: 650, easing: EASE })
-    s ? s.finished.then(() => velho.remove(), () => {}) : velho?.remove()
-  }
-  const caixaTexto = $('.roteiro-etapa')
-  $('.roteiro-data').textContent = dataDaParada(p)
-  $('h3', caixaTexto).textContent = p.titulo
-  $('p:last-child', caixaTexto).textContent = p.texto
-  if (!primeira) animar(caixaTexto, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE, fill: 'none' })
-  $$('.dial-botoes button').forEach((b, j) => b.classList.toggle('is-ativo', j === i))
+// A rota é uma onda: passa por cima de cada dia e mergulha no vão entre dois.
+const alturaRota = (s) => capitulo.cume + capitulo.queda * (1 - Math.cos(s * Math.PI * 2)) / 2
+function medirRota() {
+  if (reduz) return
+  // "Dias 10 a 12" é mais comprido que "Dia 1": encolhe até caber na parada.
+  capitulo.dias.forEach(({ li, nome }) => {
+    nome.style.fontSize = ''
+    const cabe = li.offsetWidth * .86
+    nome.style.width = 'max-content'
+    const largo = nome.offsetWidth
+    nome.style.width = ''
+    if (largo > cabe) nome.style.fontSize = `${parseFloat(getComputedStyle(nome).fontSize) * cabe / largo}px`
+  })
+  const { li, foto } = capitulo.dias[0], n = capitulo.dias.length
+  Object.assign(capitulo, { passo: li.offsetWidth, largura: secRoteiro.clientWidth, cume: parseFloat(getComputedStyle(secRoteiro).getPropertyValue('--cume')) })
+  capitulo.queda = foto.offsetTop - capitulo.cume + foto.offsetHeight * .5
+  const pontos = []
+  for (let s = -1; s <= n + .001; s += 1 / 60) pontos.push(`${((s + .5) * capitulo.passo).toFixed(1)} ${alturaRota(s).toFixed(1)}`)
+  $$('.rota', trilho).forEach((svg) => { svg.setAttribute('width', n * capitulo.passo); $('path', svg).setAttribute('d', `M${pontos.join('L')}`) })
+  $('.rota g').replaceChildren(...capitulo.dias.map((_, i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+    Object.entries({ cx: (i + .5) * capitulo.passo, cy: capitulo.cume, r: 8 }).forEach(([k, v]) => c.setAttribute(k, v))
+    return c
+  }))
+}
+addEventListener('resize', medirRota)
+document.fonts?.ready.then(medirRota)
+// Os dias também passam com o dedo de lado ou com o trackpad.
+let toque = null
+const palcoDias = $('.roteiro-sticky')
+if (!reduz) {
+  palcoDias.addEventListener('touchstart', (e) => { toque = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null }, { passive: true })
+  palcoDias.addEventListener('touchend', (e) => {
+    if (!toque) return
+    const dx = e.changedTouches[0].clientX - toque.x, dy = e.changedTouches[0].clientY - toque.y
+    toque = null
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) irParaDia(clamp(capitulo.etapa - Math.sign(dx), 0, capitulo.dias.length - 1))
+  }, { passive: true })
+  palcoDias.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+    e.preventDefault()
+    scrollBy({ top: e.deltaX, behavior: 'instant' })
+  }, { passive: false })
 }
 function quadroRoteiro(dt) {
   const r = secRoteiro.getBoundingClientRect()
   if (r.top > innerHeight * 1.2 || r.bottom < -innerHeight * .2) return
   capitulo.prog.alvo = faixa(-r.top / (secRoteiro.offsetHeight - innerHeight), .05, .95)
-  const p = clamp(capitulo.prog.passo(dt))
-  const n = capitulo.paradas.length, passo = p * (n - 1)
-  capitulo.fotos.forEach((f, i) => {
-    const d = passo - i, perto = 1 - clamp((Math.abs(d) - .28) / .3)
-    f.style.opacity = perto
-    f.style.transform = `translateY(${(-d * 34).toFixed(2)}%) rotate(${(d * -16).toFixed(2)}deg) scale(${(.55 + .45 * perto).toFixed(3)})`
+  const { passo, largura, dias, queda } = capitulo
+  const cru = clamp(capitulo.prog.passo(dt)) * (dias.length - 1), base = Math.floor(cru), f = cru - base
+  // Cada dia segura um pouco no centro antes de dar lugar ao próximo.
+  const s = base + mix(f, f * f * (3 - 2 * f), .75)
+  const x = (s + .5) * passo
+  trilho.style.transform = `translate3d(${(largura / 2 - x).toFixed(1)}px, 0, 0)`
+  $('.rota-feita').style.clipPath = `inset(-20px ${(dias.length * passo - x).toFixed(1)}px -20px ${-largura}px)`
+  dias.forEach(({ li, foto, nome }, i) => {
+    const d = i - s, longe = clamp(Math.abs(d))
+    if (Math.abs(d) > 2) return
+    li.style.opacity = (1 - longe * .6).toFixed(3)
+    foto.style.transform = `rotate(${(d * 14).toFixed(2)}deg) scale(${(1 - longe * .28).toFixed(3)})`
+    nome.style.transform = `translateX(${(d * passo * .16).toFixed(1)}px)`
   })
-  const graus = p * VOLTA_DIAL
-  $('.dial-arco').style.strokeDasharray = `${graus} 360`
-  const ang = (graus - 90) * Math.PI / 180, raio = $('.roteiro-palco').clientWidth * .4467
-  // A imagem do avião aponta para cima; na volta do círculo o rumo é a tangente.
-  $('.aviao').style.transform = `translate(${Math.cos(ang) * raio}px, ${Math.sin(ang) * raio}px) rotate(${graus + 90}deg) scale(${1 + .16 * Math.sin(passo * Math.PI) ** 2})`
-  trocarEtapa(Math.round(passo))
+  // A imagem do avião aponta para cima; somar 90 graus põe o nariz no rumo da rota.
+  const rumo = Math.atan(queda * Math.PI * Math.sin(s * Math.PI * 2) / passo) * 180 / Math.PI
+  $('.aviao').style.transform = `translateY(${alturaRota(s).toFixed(1)}px) rotate(${(90 + rumo).toFixed(2)}deg)`
+  const etapa = Math.round(s)
+  if (etapa !== capitulo.etapa) {
+    capitulo.etapa = etapa
+    $$('.roteiro-botoes button').forEach((b, j) => { b.classList.toggle('is-ativo', j === etapa); j === etapa ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current') })
+  }
 }
 
 // --------------------------------------------------------------- BILHETE
