@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" style="--fundo:#2A1420;--tinta:#FFE3C2;--pigmento:#E8872B">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://demos.gds-frame.com/aroma/produto/noite-de-ambar/">
+  <title>Noite de Âmbar · Aroma Exemplo</title>
+  <meta name="description" content="Noite de Âmbar, de Maison Exemplo. Produto fictício do modelo de perfumaria.">
+  <meta name="theme-color" content="#2A1420">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='12' width='20' height='18' rx='4' fill='%23E8872B'/%3E%3Ccircle cx='16' cy='6' r='5' fill='%232A1420'/%3E%3C/svg%3E">
+  <style>[data-demo-aviso]{position:fixed;left:10px;bottom:10px;z-index:2147483647;pointer-events:none;max-width:calc(100vw - 100px);padding:6px 12px;border:1px solid #22D3EE;border-radius:999px;background:#0A0B0D;color:#F4F1EB;font:600 11px/1.35 system-ui,sans-serif}@media (max-width:768px){[data-demo-aviso]{left:0;bottom:auto;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;max-width:none;padding:10px 1px;border-radius:6px;font-size:9px;line-height:1.2;white-space:nowrap}}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@100..700&family=Schibsted+Grotesk:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,400&amp;text=0123456789&amp;display=swap">
+  <link rel="stylesheet" href="../../css/estilo.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../../js/produto.mjs" onerror="document.documentElement.classList.add('sem-palco')"></script>
+</head>
+<body class="pagina-produto" data-produto="ex1">
+  <div data-demo-aviso role="note">Página de demonstração. Loja, produtos e contatos fictícios.</div>
+  <canvas id="palco" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <a class="logo" href="../../" aria-label="Aroma Exemplo, início">Aroma Exemplo</a>
+    <nav aria-label="Principal" data-abrigo>
+      <a href="../../catalogo/">Catálogo</a>
+      <a href="../../#camadas">Camadas</a>
+      <a href="../../#amostras">Amostras</a>
+      <button type="button" data-abrir-sacola aria-haspopup="dialog">Sacola <b data-contagem>0</b></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="produto" data-cena>
+      <img class="reserva reserva-foto" src="../../img/memoria-ambar.webp" alt="" width="1344" height="756">
+      <div class="produto-texto" data-abrigo>
+        <p class="marca">Maison Exemplo</p>
+        <h1>Noite de Âmbar</h1>
+        <p>Bergamota na abertura, jasmim no meio e uma resina de âmbar que passa a noite com você. O mais pedido da casa.</p>
+        <dl><div><dt>Família</dt><dd>Oriental</dd></div><div><dt>Quando usar</dt><dd>Noite, frio, casaco no encosto da cadeira.</dd></div><div><dt>Na pele</dt><dd>8 horas</dd></div><div><dt>Frasco</dt><dd>100 ml</dd></div></dl>
+        <label class="gravar">Gravar no vidro, sem custo<input type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Até 12 letras" data-gravacao></label>
+        <p class="preco"><s>R$ 689,00</s> R$ 589,00</p>
+        <div class="acoes"><button class="botao" type="button" data-levar="ex1">Pôr na sacola</button><button class="botao claro" type="button" data-borrifar>Borrifar</button></div>
+      </div>
+      <div class="lugar" data-frasco><img class="reserva" src="../../img/frasco-ambar.webp" alt="Frasco do perfume Noite de Âmbar" width="560" height="802"></div>
+      <div class="nuvem" data-nuvem></div>
+      <p class="legenda" data-abrigo>Uma sacada acesa, depois do jantar.</p>
+    </section>
+    <section class="notas" aria-label="Notas">
+      <article><img src="../../img/nota-bergamota.webp" alt="Bergamota" width="1120" height="630" loading="lazy"><p>Saída</p><h2>Bergamota</h2><p>Casca verde, amarga e brilhante. Some antes de você sair de casa.</p></article>
+      <article><img src="../../img/nota-jasmim.webp" alt="Jasmim" width="1120" height="630" loading="lazy"><p>Coração</p><h2>Jasmim</h2><p>A flor abre quando a pele esquenta. É a parte que os outros elogiam.</p></article>
+      <article><img src="../../img/nota-ambar.webp" alt="Âmbar" width="1120" height="630" loading="lazy"><p>Fundo</p><h2>Âmbar</h2><p>Resina doce, lenta. Fica no cachecol até o dia seguinte.</p></article>
+    </section>
+    <section class="outros"><h2>Também na prateleira</h2><ul class="pecas">
+        <li data-slug="brisa-clara" style="--fundo:#E7F0CF;--tinta:#173A2C;--pigmento:#BFD42F"><a class="peca" href="../../produto/brisa-clara/">
+          <span class="peca-img"><img class="lembra" src="../../img/memoria-brisa.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../../img/frasco-brisa.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Brisa Clara</span><span class="peca-marca">Maison Exemplo, cítrica</span>
+          <span class="peca-preco">R$ 359,00</span></a></li>
+        <li data-slug="oud-do-deserto" style="--fundo:#A83A1A;--tinta:#FFF0DF;--pigmento:#5A180F"><a class="peca" href="../../produto/oud-do-deserto/">
+          <span class="peca-img"><img class="lembra" src="../../img/memoria-oud.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../../img/frasco-oud.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Oud do Deserto</span><span class="peca-marca">Casa Modelo, amadeirada</span>
+          <span class="peca-preco">R$ 449,00</span></a></li>
+        <li data-slug="rosa-de-areia" style="--fundo:#F1BFB6;--tinta:#571022;--pigmento:#C92F55"><a class="peca" href="../../produto/rosa-de-areia/">
+          <span class="peca-img"><img class="lembra" src="../../img/memoria-rosa.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../../img/frasco-rosa.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Rosa de Areia</span><span class="peca-marca">Casa Modelo, floral</span>
+          <span class="peca-preco">Esgotado</span></a></li>
+    </ul></section>
+  </main>
+
+  <footer class="rodape">
+    <p>Aroma Exemplo</p>
+    <p>Rua Exemplo, 123, loja 4<br>Segunda a sábado, das 10h às 19h</p>
+    <p><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp (00) 00000-0000</a><br><a href="mailto:contato@example.com">contato@example.com</a></p>
+    <p><a href="../../catalogo/">Catálogo completo</a></p>
+  </footer>
+  <dialog class="sacola" aria-labelledby="sacola-titulo">
+    <div class="sacola-topo"><h2 id="sacola-titulo">Sua sacola</h2><button type="button" data-fechar-sacola>Fechar</button></div>
+    <ul data-itens></ul>
+    <div class="sacola-vazia" data-vazia><p>Nada aqui ainda.</p><p>Escolha um perfume, grave um nome no vidro e mande o pedido pelo WhatsApp.</p><a class="botao" href="../../catalogo/">Ver o catálogo</a></div>
+    <div class="sacola-pe" data-pe hidden><p>Total <strong data-total></strong></p><a class="botao" data-enviar href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Perfumaria%20Exemplo." target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><small>O pagamento é combinado com a loja. Nada é cobrado aqui.</small></div>
+  </dialog>
+  <p class="aviso-voz" role="status" data-aviso></p>
+</body>
+</html>

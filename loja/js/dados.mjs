@@ -1,4 +1,4 @@
-// Produtos inventados, usados pela sacola e pelos filtros. As imagens são caminhos a partir de loja/.
+// Produtos inventados, usados pelo carrinho e pelos filtros.
 export const categorias = [{"slug":"perfumes-importados","label":"Perfumes Importados"},{"slug":"perfumes-arabe","label":"Perfumes Árabes"},{"slug":"perfumes-nicho","label":"Perfumes de Nicho"},{"slug":"cosmeticos","label":"Cosméticos"},{"slug":"skin-care","label":"Skin Care"}]
 export const produtos = [
  {
@@ -8,7 +8,7 @@ export const produtos = [
   "brand": "Maison Exemplo",
   "category": "perfumes-importados",
   "line": "Oriental",
-  "description": "Bergamota na abertura, jasmim no meio e uma resina de âmbar que passa a noite com você. O mais pedido da casa.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 689,
   "available": true,
   "offerPrice": 589,
@@ -26,8 +26,8 @@ export const produtos = [
    ]
   },
   "images": [
-   "img/frasco-ambar.webp",
-   "img/memoria-ambar.webp"
+   "https://images.unsplash.com/photo-1622618991746-fe6004db3a47?auto=format&fit=crop&w=900&q=80",
+   "img/abertura.webp"
   ]
  },
  {
@@ -37,25 +37,13 @@ export const produtos = [
   "brand": "Maison Exemplo",
   "category": "perfumes-importados",
   "line": "Cítrica",
-  "description": "Limão espremido na hora, chá verde e cedro claro. Para reaplicar sem culpa no meio do dia.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 359,
   "available": true,
   "volumeMl": 50,
   "images": [
-   "img/frasco-brisa.webp",
-   "img/memoria-brisa.webp"
-  ],
-  "notes": {
-   "saida": [
-    "Limão"
-   ],
-   "coracao": [
-    "Chá verde"
-   ],
-   "fundo": [
-    "Cedro"
-   ]
-  }
+   "img/brisa-clara.webp"
+  ]
  },
  {
   "id": "ex3",
@@ -64,25 +52,13 @@ export const produtos = [
   "brand": "Casa Modelo",
   "category": "perfumes-arabe",
   "line": "Amadeirada",
-  "description": "Madeira de oud, açafrão e uma rosa escura no meio. Uma borrifada basta.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 449,
   "available": true,
   "volumeMl": 100,
   "images": [
-   "img/frasco-oud.webp",
-   "img/memoria-oud.webp"
-  ],
-  "notes": {
-   "saida": [
-    "Açafrão"
-   ],
-   "coracao": [
-    "Rosa"
-   ],
-   "fundo": [
-    "Oud"
-   ]
-  }
+   "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"
+  ]
  },
  {
   "id": "ex4",
@@ -91,25 +67,13 @@ export const produtos = [
   "brand": "Casa Modelo",
   "category": "perfumes-arabe",
   "line": "Floral",
-  "description": "Rosa de jardim com casca de bergamota e fava de baunilha. Sem talco e sem açúcar.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 289,
   "available": false,
   "volumeMl": 80,
   "images": [
-   "img/frasco-rosa.webp",
-   "img/memoria-rosa.webp"
-  ],
-  "notes": {
-   "saida": [
-    "Bergamota"
-   ],
-   "coracao": [
-    "Rosa"
-   ],
-   "fundo": [
-    "Baunilha"
-   ]
-  }
+   "https://images.unsplash.com/photo-1573575155376-b5010099301b?auto=format&fit=crop&w=900&q=80"
+  ]
  },
  {
   "id": "ex5",
@@ -118,25 +82,13 @@ export const produtos = [
   "brand": "Atelier Amostra",
   "category": "perfumes-nicho",
   "line": "Amadeirada",
-  "description": "Pimenta-rosa gelada, pó de íris e incenso quase apagado. O mais silencioso da coleção.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 1190,
   "available": true,
   "volumeMl": 75,
   "images": [
-   "img/frasco-sete.webp",
-   "img/memoria-sete.webp"
-  ],
-  "notes": {
-   "saida": [
-    "Pimenta-rosa"
-   ],
-   "coracao": [
-    "Íris"
-   ],
-   "fundo": [
-    "Incenso"
-   ]
-  }
+   "img/numero-7.webp"
+  ]
  },
  {
   "id": "ex6",
@@ -145,26 +97,14 @@ export const produtos = [
   "brand": "Atelier Amostra",
   "category": "perfumes-nicho",
   "line": "Oriental",
-  "description": "Polpa de figo, folha verde e couro gasto de sol. Muda bastante de pele para pele.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 820,
   "available": true,
   "offerPrice": 760,
   "volumeMl": 50,
   "images": [
-   "img/frasco-figo.webp",
-   "img/memoria-figo.webp"
-  ],
-  "notes": {
-   "saida": [
-    "Figo"
-   ],
-   "coracao": [
-    "Jasmim"
-   ],
-   "fundo": [
-    "Couro"
-   ]
-  }
+   "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80"
+  ]
  },
  {
   "id": "ex7",
@@ -173,11 +113,11 @@ export const produtos = [
   "brand": "Studio Demonstração",
   "category": "cosmeticos",
   "line": "Maquiagem",
-  "description": "Seis tons terrosos, do areia ao vinho, em pó fino que esfuma com o dedo.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 129,
   "available": true,
   "images": [
-   "img/produto-paleta.webp"
+   "https://images.unsplash.com/photo-1515688594390-b649af70d282?auto=format&fit=crop&w=900&q=80"
   ]
  },
  {
@@ -187,12 +127,12 @@ export const produtos = [
   "brand": "Dermo Exemplo",
   "category": "skin-care",
   "line": "Rosto",
-  "description": "Óleo leve de rosto para usar toda manhã, três gotas, antes do protetor.",
+  "description": "Produto de exemplo para mostrar como a vitrine apresenta um item.",
   "price": 89,
   "available": true,
   "volumeMl": 30,
   "images": [
-   "img/produto-serum.webp"
+   "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=900&q=80"
   ]
  }
 ]

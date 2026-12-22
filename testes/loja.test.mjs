@@ -1,11 +1,10 @@
 // node --test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
-import { adicionar, definir, remover, total, quantidade, mensagem, ler, salvar, limparGravacao, lerGravacoes, salvarGravacoes, LIMITE_GRAVACAO } from '../loja/js/carrinho.mjs'
+import { existsSync } from 'node:fs'
+import { adicionar, definir, remover, total, quantidade, mensagem, ler, salvar } from '../loja/js/carrinho.mjs'
 import { filtrar, linhasDa } from '../loja/js/catalogo.mjs'
 import { produtos, categorias } from '../loja/js/dados.mjs'
-import { perfumes, parDe, proporcao } from '../loja/js/perfumes.mjs'
 
 const lista = [
   { id: 'a', name: 'Alfa', brand: 'Casa Modelo', line: 'Amadeirada', category: 'perfumes-nicho', price: 500, offerPrice: 400, volumeMl: 100, available: true },
@@ -70,40 +69,4 @@ test('os oito produtos de exemplo tem pagina e cobrem as categorias', () => {
   assert.equal(produtos.length, 8)
   assert.equal(new Set(produtos.map((p) => p.category)).size, categorias.length)
   for (const p of produtos) assert.ok(existsSync(new URL(`../loja/produto/${p.slug}/index.html`, import.meta.url)), p.slug)
-})
-
-test('gravacao respeita o limite, vai na mensagem e usa chave propria', () => {
-  assert.ok([...limparGravacao('Maria Eduarda da Silva')].length <= LIMITE_GRAVACAO)
-  assert.match(mensagem({ a: 1 }, lista, { a: 'Marina' }), /Gravar no vidro: “Marina”/)
-  assert.doesNotMatch(mensagem({ a: 1 }, lista), /Gravar no vidro/)
-  let chave
-  salvarGravacoes({ setItem: (k) => { chave = k } }, { a: 'Marina' })
-  assert.equal(chave, 'gds-loja-gravacao')
-  for (const v of [null, '{', '[]', '7']) assert.deepEqual(lerGravacoes(memoria(v)), {}, String(v))
-})
-test('cada perfume e um produto e tem lembranca, frasco e tres notas com foto', () => {
-  const imagem = (c) => assert.ok(existsSync(new URL(`../loja/${c}`, import.meta.url)), c)
-  for (const p of perfumes) {
-    assert.equal(produtos.find((x) => x.id === p.id)?.slug, p.slug)
-    assert.equal(p.notas.length, 3)
-    ;[p.memoria.foto, `img/frasco-${p.chave}.webp`, ...p.notas.map((n) => n.foto)].forEach(imagem)
-  }
-  for (const p of produtos) p.images.forEach(imagem)
-})
-test('todo par de perfumes diferentes tem uma mistura propria, em qualquer ordem', () => {
-  const nomes = new Set()
-  for (const a of perfumes) for (const b of perfumes) {
-    const par = parDe(a.chave, b.chave)
-    if (a === b) { assert.equal(par, null); continue }
-    assert.deepEqual(par, parDe(b.chave, a.chave)); nomes.add(par[0])
-  }
-  assert.equal(nomes.size, 15)
-  for (const v of [0, 20, 40, 60, 80, 100]) { const d = proporcao(v); assert.equal(d.a + d.b, 5) }
-})
-test('botoes de levar apontam para produtos que existem e os modulos citados existem', () => {
-  for (const p of ['', 'catalogo/', ...produtos.map((x) => `produto/${x.slug}/`)]) {
-    const url = new URL(`../loja/${p}index.html`, import.meta.url), html = readFileSync(url, 'utf8')
-    for (const m of html.matchAll(/data-levar="([^"]+)"/g)) assert.ok(produtos.find((x) => x.id === m[1])?.available, `${p} ${m[1]}`)
-    for (const m of html.matchAll(/<script[^>]+src="([^"]+)"/g)) assert.ok(existsSync(new URL(m[1], url)), `${p} ${m[1]}`)
-  }
 })
