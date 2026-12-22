@@ -27,7 +27,7 @@ export const produtos = [
   },
   "images": [
    "https://images.unsplash.com/photo-1622618991746-fe6004db3a47?auto=format&fit=crop&w=900&q=80",
-   "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=900&q=80"
+   "img/abertura.webp"
   ]
  },
  {
@@ -42,7 +42,7 @@ export const produtos = [
   "available": true,
   "volumeMl": 50,
   "images": [
-   "https://images.unsplash.com/photo-1458538977777-0549b2370168?auto=format&fit=crop&w=900&q=80"
+   "img/brisa-clara.webp"
   ]
  },
  {
@@ -87,7 +87,7 @@ export const produtos = [
   "available": true,
   "volumeMl": 75,
   "images": [
-   "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=900&q=80"
+   "img/numero-7.webp"
   ]
  },
  {

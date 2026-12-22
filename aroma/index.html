@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR" style="--fundo:#2A1420;--tinta:#FFE3C2;--pigmento:#E8872B">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://demos.gds-frame.com/aroma/">
+  <title>Aroma Exemplo · Dá para ver um cheiro</title>
+  <meta name="description" content="Modelo de site para perfumaria: o visitante borrifa e a névoa revela a lembrança de cada perfume, mistura dois frascos, grava um nome no vidro e pede pelo WhatsApp.">
+  <meta name="theme-color" content="#2A1420">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='12' width='20' height='18' rx='4' fill='%23E8872B'/%3E%3Ccircle cx='16' cy='6' r='5' fill='%232A1420'/%3E%3C/svg%3E">
+  <style>[data-demo-aviso]{position:fixed;left:10px;bottom:10px;z-index:2147483647;pointer-events:none;max-width:calc(100vw - 100px);padding:6px 12px;border:1px solid #22D3EE;border-radius:999px;background:#0A0B0D;color:#F4F1EB;font:600 11px/1.35 system-ui,sans-serif}@media (max-width:768px){[data-demo-aviso]{left:0;bottom:auto;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;max-width:none;padding:10px 1px;border-radius:6px;font-size:9px;line-height:1.2;white-space:nowrap}}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@100..700&family=Schibsted+Grotesk:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,400&amp;text=0123456789&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="js/pagina.mjs" onerror="document.documentElement.classList.add('sem-palco')"></script>
+</head>
+<body>
+  <div data-demo-aviso role="note">Página de demonstração. Loja, produtos e contatos fictícios.</div>
+  <canvas id="palco" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <a class="logo" href="#borrife" aria-label="Aroma Exemplo, início">Aroma Exemplo</a>
+    <nav aria-label="Principal" data-abrigo>
+      <a href="catalogo/">Catálogo</a>
+      <a href="#camadas">Camadas</a>
+      <a href="#amostras">Amostras</a>
+      <button type="button" data-abrir-sacola aria-haspopup="dialog">Sacola <b data-contagem>0</b></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Borrife: a névoa abre a lembrança -->
+    <section id="borrife" class="borrife" data-cena>
+      <img class="reserva reserva-foto" data-memoria src="img/memoria-ambar.webp" alt="" width="1344" height="756">
+      <div class="borrife-texto" data-abrigo>
+        <h1>Dá para <br>ver um cheiro.</h1>
+        <p>Aperte o borrifador. Cada perfume desta loja abre o lugar de onde ele saiu.</p>
+        <div class="acoes">
+          <button class="botao" type="button" data-borrifar>Borrifar</button>
+          <button class="botao claro" type="button" data-levar="ex1">Levar por <span data-t="preco">R$ 589,00</span></button>
+        </div>
+      </div>
+      <div class="lugar" data-frasco><img class="reserva" data-img-frasco src="img/frasco-ambar.webp" alt="Frasco do perfume Noite de Âmbar" width="560" height="802"></div>
+      <div class="nuvem" data-nuvem></div>
+      <p class="legenda" data-abrigo data-t="memoria">Uma sacada acesa, depois do jantar.</p>
+      <div class="escolha" role="group" aria-label="Escolha o perfume" data-abrigo>
+        <button type="button" data-perfume="ex1" aria-pressed="true" style="--cor:#E8872B">Noite de Âmbar</button>
+        <button type="button" data-perfume="ex2" aria-pressed="false" style="--cor:#BFD42F">Brisa Clara</button>
+        <button type="button" data-perfume="ex3" aria-pressed="false" style="--cor:#5A180F">Oud do Deserto</button>
+        <button type="button" data-perfume="ex4" aria-pressed="false" style="--cor:#C92F55">Rosa de Areia</button>
+        <button type="button" data-perfume="ex5" aria-pressed="false" style="--cor:#4F6F8A">Número 7</button>
+        <button type="button" data-perfume="ex6" aria-pressed="false" style="--cor:#7A3B78">Couro e Figo</button>
+      </div>
+    </section>
+
+    <!-- 2. Na pele: o perfume muda de nota e evapora -->
+    <section id="pele" class="pele" data-cena>
+      <div class="pele-fixo">
+        <ol class="pele-tempos">
+          <li data-tempo class="ativo">
+            <img class="reserva" src="img/nota-bergamota.webp" alt="" width="1120" height="630" loading="lazy">
+            <div data-abrigo><p class="hora" data-hora>Agora</p>
+            <h2 data-nota>Bergamota</h2>
+            <p data-frase>Casca verde, amarga e brilhante. Some antes de você sair de casa.</p></div>
+          </li>
+          <li data-tempo>
+            <img class="reserva" src="img/nota-jasmim.webp" alt="" width="1120" height="630" loading="lazy">
+            <div data-abrigo><p class="hora" data-hora>30 minutos</p>
+            <h2 data-nota>Jasmim</h2>
+            <p data-frase>A flor abre quando a pele esquenta. É a parte que os outros elogiam.</p></div>
+          </li>
+          <li data-tempo>
+            <img class="reserva" src="img/nota-ambar.webp" alt="" width="1120" height="630" loading="lazy">
+            <div data-abrigo><p class="hora" data-hora>3 horas</p>
+            <h2 data-nota>Âmbar</h2>
+            <p data-frase>Resina doce, lenta. Fica no cachecol até o dia seguinte.</p></div>
+          </li>
+          <li data-tempo>
+            <div data-abrigo><p class="hora" data-hora>8 horas</p>
+            <h2>Quase nada</h2>
+            <p>Você já não sente. Quem te abraça, sente.</p></div>
+          </li>
+        </ol>
+        <div class="nuvem" data-nuvem></div>
+        <figure class="curva" data-abrigo>
+          <svg viewBox="0 0 1000 130" preserveAspectRatio="none" role="img" aria-label="Quanto de cada nota resta na pele: a saída some primeiro, o coração domina o meio e o fundo fica até o fim">
+            <defs><clipPath id="passado"><rect data-passado x="0" y="0" width="1000" height="130"/></clipPath></defs>
+            <g class="fraco"><path d="M0 8C70 14 130 96 300 126"/><path d="M0 112C110 60 210 16 330 18C500 22 560 100 760 126"/><path d="M0 122C240 116 380 60 560 52C740 46 880 84 1000 112"/></g>
+            <g class="forte" clip-path="url(#passado)"><path d="M0 8C70 14 130 96 300 126"/><path d="M0 112C110 60 210 16 330 18C500 22 560 100 760 126"/><path d="M0 122C240 116 380 60 560 52C740 46 880 84 1000 112"/></g>
+          </svg>
+          <figcaption><span>Saída</span><span>Coração</span><span>Fundo</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Fitas olfativas -->
+    <section id="fitas" class="fitas" data-cena>
+      <div class="leque" role="group" aria-label="Fitas olfativas">
+        <button type="button" class="fita" data-perfume="ex1" aria-pressed="true" style="--i:0;--cor:#E8872B"><span>Noite de Âmbar</span></button>
+        <button type="button" class="fita" data-perfume="ex2" aria-pressed="false" style="--i:1;--cor:#BFD42F"><span>Brisa Clara</span></button>
+        <button type="button" class="fita" data-perfume="ex3" aria-pressed="false" style="--i:2;--cor:#5A180F"><span>Oud do Deserto</span></button>
+        <button type="button" class="fita" data-perfume="ex4" aria-pressed="false" style="--i:3;--cor:#C92F55"><span>Rosa de Areia</span></button>
+        <button type="button" class="fita" data-perfume="ex5" aria-pressed="false" style="--i:4;--cor:#4F6F8A"><span>Número 7</span></button>
+        <button type="button" class="fita" data-perfume="ex6" aria-pressed="false" style="--i:5;--cor:#7A3B78"><span>Couro e Figo</span></button>
+      </div>
+      <div class="lugar" data-frasco><img class="reserva" data-img-frasco src="img/frasco-ambar.webp" alt="" width="560" height="802" loading="lazy"></div>
+      <div class="nuvem" data-nuvem></div>
+      <div class="ficha" data-abrigo>
+        <h2>Puxe uma fita.</h2>
+        <h3 data-t="nome">Noite de Âmbar</h3>
+        <p data-t="frase">Começa cítrico e termina em resina quente.</p>
+        <dl>
+          <div><dt>Família</dt><dd data-t="familia">Oriental</dd></div>
+          <div><dt>Quando usar</dt><dd data-t="quando">Noite, frio, casaco no encosto da cadeira.</dd></div>
+          <div><dt>Na pele</dt><dd data-t="fixacao">8 horas</dd></div>
+          <div><dt>Frasco</dt><dd data-t="volume">100 ml</dd></div>
+        </dl>
+        <p class="preco" data-t="precoCheio"><s>R$ 689,00</s> R$ 589,00</p>
+        <div class="acoes"><button class="botao" type="button" data-levar="ex1">Pôr na sacola</button><a class="botao" data-avise hidden href="https://wa.me/5500000000000" target="_blank" rel="noopener">Avise quando voltar</a><a class="elo" data-t="link" href="produto/noite-de-ambar/">Ver o perfume</a></div>
+      </div>
+    </section>
+
+    <!-- 4. Camadas: duas névoas se encontram -->
+    <section id="camadas" class="camadas" data-cena>
+      <div class="camadas-titulo" data-abrigo><h2>Misture dois.</h2><p>Perfume também se usa em camadas. Escolha o par, mude a dose e veja quem ocupa mais espaço.</p></div>
+      <div class="lugar esquerda" data-frasco><img class="reserva" data-img-frasco src="img/frasco-ambar.webp" alt="" width="560" height="802" loading="lazy"></div>
+      <div class="lugar direita" data-frasco2><img class="reserva" data-img-frasco2 src="img/frasco-rosa.webp" alt="" width="560" height="802" loading="lazy"></div>
+      <div class="nuvem" data-nuvem></div>
+      <div class="mesa" data-abrigo>
+        <label class="lado-a">Primeiro perfume<select data-camada="a"><option value="ambar" selected>Noite de Âmbar</option><option value="brisa">Brisa Clara</option><option value="oud">Oud do Deserto</option><option value="rosa">Rosa de Areia</option><option value="sete">Número 7</option><option value="figo">Couro e Figo</option></select></label>
+        <div class="mistura">
+          <h3 data-par>Rosa caramelada</h3>
+          <p data-par-frase>A flor ganha calda. O par mais fácil de gostar.</p>
+          <input type="range" min="0" max="100" step="20" value="40" aria-label="Dose do segundo perfume" data-dose>
+          <p class="dose" data-dose-texto>3 borrifadas e 2 borrifadas</p>
+        </div>
+        <label class="lado-b">Segundo perfume<select data-camada="b"><option value="ambar">Noite de Âmbar</option><option value="brisa">Brisa Clara</option><option value="oud">Oud do Deserto</option><option value="rosa" selected>Rosa de Areia</option><option value="sete">Número 7</option><option value="figo">Couro e Figo</option></select></label>
+      </div>
+    </section>
+
+    <!-- 5. Gravação no vidro -->
+    <section id="gravacao" class="gravacao" data-cena>
+      <div class="gravacao-texto" data-abrigo>
+        <h2>Ponha um nome no vidro.</h2>
+        <p>Escreva e veja no frasco. A gravação é feita na loja, sem custo, em até dois dias úteis.</p>
+        <label>Nome ou apelido<input type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Helena" data-gravacao></label>
+        <p class="conta"><span data-letras>0</span> de 12 letras</p>
+        <button class="botao" type="button" data-levar-gravado>Levar gravado</button>
+      </div>
+      <div class="lugar" data-frasco><img class="reserva" data-img-frasco src="img/frasco-ambar.webp" alt="" width="560" height="802" loading="lazy"></div>
+      <div class="nuvem" data-nuvem></div>
+    </section>
+
+    <!-- 6. Amostras e loja -->
+    <section id="amostras" class="amostras" data-cena>
+      <div data-abrigo><h2>Não compre no escuro.</h2>
+      <p>Uma caixa com os seis perfumes, 2 ml de cada, por R$ 39. O valor vira desconto quando você escolher o seu.</p>
+      <a class="botao" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20a%20caixa%20de%20amostras%20com%20os%20seis%20perfumes." target="_blank" rel="noopener">Pedir a caixa de amostras</a></div>
+      <ul class="prateleira">
+        <li><a href="produto/noite-de-ambar/" style="--fundo:#2A1420;--tinta:#FFE3C2;--pigmento:#E8872B"><img src="img/frasco-ambar.webp" alt="" width="560" height="802" loading="lazy"><span>Noite de Âmbar</span></a></li>
+        <li><a href="produto/brisa-clara/" style="--fundo:#E7F0CF;--tinta:#173A2C;--pigmento:#BFD42F"><img src="img/frasco-brisa.webp" alt="" width="560" height="802" loading="lazy"><span>Brisa Clara</span></a></li>
+        <li><a href="produto/oud-do-deserto/" style="--fundo:#A83A1A;--tinta:#FFF0DF;--pigmento:#5A180F"><img src="img/frasco-oud.webp" alt="" width="560" height="802" loading="lazy"><span>Oud do Deserto</span></a></li>
+        <li><a href="produto/rosa-de-areia/" style="--fundo:#F1BFB6;--tinta:#571022;--pigmento:#C92F55"><img src="img/frasco-rosa.webp" alt="" width="560" height="802" loading="lazy"><span>Rosa de Areia</span></a></li>
+        <li><a href="produto/atelier-numero-7/" style="--fundo:#C6D1D6;--tinta:#14212B;--pigmento:#4F6F8A"><img src="img/frasco-sete.webp" alt="" width="560" height="802" loading="lazy"><span>Número 7</span></a></li>
+        <li><a href="produto/couro-e-figo/" style="--fundo:#1E382B;--tinta:#E9F0C9;--pigmento:#7A3B78"><img src="img/frasco-figo.webp" alt="" width="560" height="802" loading="lazy"><span>Couro e Figo</span></a></li>
+      </ul>
+      <div class="nuvem" data-nuvem></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Aroma Exemplo</p>
+    <p>Rua Exemplo, 123, loja 4<br>Segunda a sábado, das 10h às 19h</p>
+    <p><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp (00) 00000-0000</a><br><a href="mailto:contato@example.com">contato@example.com</a></p>
+    <p><a href="catalogo/">Catálogo completo</a></p>
+  </footer>
+  <dialog class="sacola" aria-labelledby="sacola-titulo">
+    <div class="sacola-topo"><h2 id="sacola-titulo">Sua sacola</h2><button type="button" data-fechar-sacola>Fechar</button></div>
+    <ul data-itens></ul>
+    <div class="sacola-vazia" data-vazia><p>Nada aqui ainda.</p><p>Escolha um perfume, grave um nome no vidro e mande o pedido pelo WhatsApp.</p><a class="botao" href="catalogo/">Ver o catálogo</a></div>
+    <div class="sacola-pe" data-pe hidden><p>Total <strong data-total></strong></p><a class="botao" data-enviar href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Perfumaria%20Exemplo." target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><small>O pagamento é combinado com a loja. Nada é cobrado aqui.</small></div>
+  </dialog>
+  <p class="aviso-voz" role="status" data-aviso></p>
+</body>
+</html>

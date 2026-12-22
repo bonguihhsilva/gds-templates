@@ -69,7 +69,7 @@ function carrinho() {
     const passo = 'flex h-7 w-7 items-center justify-center text-slate transition-colors hover:text-graphite'
     return [
       criar('ul', { class: 'flex-1 overflow-y-auto px-6 py-4' }, ...lista.map(({ produto: p, n }) => criar('li', { class: 'flex gap-4 border-b border-slate-light/60 py-4 first:pt-0 last:border-none' },
-        criar('div', { class: 'relative h-20 w-16 shrink-0 overflow-hidden rounded-sm bg-ivory-deep' }, criar('img', { src: p.images[0], alt: `${p.brand} ${p.name}`, class: 'object-cover', style: 'width:100%;height:100%' })),
+        criar('div', { class: 'relative h-20 w-16 shrink-0 overflow-hidden rounded-sm bg-ivory-deep' }, criar('img', { src: new URL(p.images[0], new URL('../', import.meta.url)), alt: `${p.brand} ${p.name}`, class: 'object-cover', style: 'width:100%;height:100%' })),
         criar('div', { class: 'flex flex-1 flex-col gap-1' },
           criar('div', { class: 'flex items-start justify-between gap-2' },
             criar('div', {}, criar('p', { class: 'text-xs uppercase tracking-wide text-slate' }, p.brand), criar('p', { class: 'text-sm font-medium leading-tight' }, p.name)),

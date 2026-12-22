@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR" style="--fundo:#D8CFE4;--tinta:#26182F;--pigmento:#7A4A9E">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://demos.gds-frame.com/aroma/catalogo/">
+  <title>Catálogo · Aroma Exemplo</title>
+  <meta name="description" content="Todos os produtos do modelo de perfumaria, com filtros por categoria, família, marca e preço.">
+  <meta name="theme-color" content="#D8CFE4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='12' width='20' height='18' rx='4' fill='%23E8872B'/%3E%3Ccircle cx='16' cy='6' r='5' fill='%232A1420'/%3E%3C/svg%3E">
+  <style>[data-demo-aviso]{position:fixed;left:10px;bottom:10px;z-index:2147483647;pointer-events:none;max-width:calc(100vw - 100px);padding:6px 12px;border:1px solid #22D3EE;border-radius:999px;background:#0A0B0D;color:#F4F1EB;font:600 11px/1.35 system-ui,sans-serif}@media (max-width:768px){[data-demo-aviso]{left:0;bottom:auto;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;max-width:none;padding:10px 1px;border-radius:6px;font-size:9px;line-height:1.2;white-space:nowrap}}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@100..700&family=Schibsted+Grotesk:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,400&amp;text=0123456789&amp;display=swap">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../js/vitrine.mjs" onerror="document.documentElement.classList.add('sem-palco')"></script>
+</head>
+<body class="pagina-catalogo">
+  <div data-demo-aviso role="note">Página de demonstração. Loja, produtos e contatos fictícios.</div>
+
+  <header class="topo">
+    <a class="logo" href="../" aria-label="Aroma Exemplo, início">Aroma Exemplo</a>
+    <nav aria-label="Principal" data-abrigo>
+      <a href="../catalogo/">Catálogo</a>
+      <a href="../#camadas">Camadas</a>
+      <a href="../#amostras">Amostras</a>
+      <button type="button" data-abrir-sacola aria-haspopup="dialog">Sacola <b data-contagem>0</b></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="catalogo-topo"><h1 data-titulo>Todos os produtos</h1><p data-quantos aria-live="polite">8 produtos</p></div>
+    <div class="filtros" role="group" aria-label="Filtros">
+      <div class="categorias"><button type="button" data-categoria="" aria-pressed="true">Tudo</button><button type="button" data-categoria="perfumes-importados" aria-pressed="false">Perfumes Importados</button><button type="button" data-categoria="perfumes-arabe" aria-pressed="false">Perfumes Árabes</button><button type="button" data-categoria="perfumes-nicho" aria-pressed="false">Perfumes de Nicho</button><button type="button" data-categoria="cosmeticos" aria-pressed="false">Cosméticos</button><button type="button" data-categoria="skin-care" aria-pressed="false">Skin Care</button></div>
+      <label>Família<select data-linha><option value="">Todas</option><option>Amadeirada</option><option>Cítrica</option><option>Floral</option><option>Maquiagem</option><option>Oriental</option><option>Rosto</option></select></label>
+      <label>Marca<select data-marca><option value="">Todas</option><option>Atelier Amostra</option><option>Casa Modelo</option><option>Dermo Exemplo</option><option>Maison Exemplo</option><option>Studio Demonstração</option></select></label>
+      <label>Preço<select data-faixa><option value="">Qualquer</option><option>Até R$ 100</option><option>R$ 100 – 300</option><option>R$ 300 – 600</option><option>R$ 600 – 1000</option><option>Acima de R$ 1000</option></select></label>
+      <label class="so"><input type="checkbox" data-disponivel> Só o que tem na loja</label>
+    </div>
+    <ul class="pecas">
+        <li data-slug="noite-de-ambar" style="--fundo:#2A1420;--tinta:#FFE3C2;--pigmento:#E8872B"><a class="peca" href="../produto/noite-de-ambar/">
+          <span class="peca-img"><img class="lembra" src="../img/memoria-ambar.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../img/frasco-ambar.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Noite de Âmbar</span><span class="peca-marca">Maison Exemplo, oriental</span>
+          <span class="peca-preco"><s>R$ 689,00</s> R$ 589,00</span></a></li>
+        <li data-slug="brisa-clara" style="--fundo:#E7F0CF;--tinta:#173A2C;--pigmento:#BFD42F"><a class="peca" href="../produto/brisa-clara/">
+          <span class="peca-img"><img class="lembra" src="../img/memoria-brisa.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../img/frasco-brisa.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Brisa Clara</span><span class="peca-marca">Maison Exemplo, cítrica</span>
+          <span class="peca-preco">R$ 359,00</span></a></li>
+        <li data-slug="oud-do-deserto" style="--fundo:#A83A1A;--tinta:#FFF0DF;--pigmento:#5A180F"><a class="peca" href="../produto/oud-do-deserto/">
+          <span class="peca-img"><img class="lembra" src="../img/memoria-oud.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../img/frasco-oud.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Oud do Deserto</span><span class="peca-marca">Casa Modelo, amadeirada</span>
+          <span class="peca-preco">R$ 449,00</span></a></li>
+        <li data-slug="rosa-de-areia" style="--fundo:#F1BFB6;--tinta:#571022;--pigmento:#C92F55"><a class="peca" href="../produto/rosa-de-areia/">
+          <span class="peca-img"><img class="lembra" src="../img/memoria-rosa.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../img/frasco-rosa.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Rosa de Areia</span><span class="peca-marca">Casa Modelo, floral</span>
+          <span class="peca-preco">Esgotado</span></a></li>
+        <li data-slug="atelier-numero-7" style="--fundo:#C6D1D6;--tinta:#14212B;--pigmento:#4F6F8A"><a class="peca" href="../produto/atelier-numero-7/">
+          <span class="peca-img"><img class="lembra" src="../img/memoria-sete.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../img/frasco-sete.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Número 7</span><span class="peca-marca">Atelier Amostra, amadeirada</span>
+          <span class="peca-preco">R$ 1.190,00</span></a></li>
+        <li data-slug="couro-e-figo" style="--fundo:#1E382B;--tinta:#E9F0C9;--pigmento:#7A3B78"><a class="peca" href="../produto/couro-e-figo/">
+          <span class="peca-img"><img class="lembra" src="../img/memoria-figo.webp" alt="" width="1344" height="756" loading="lazy"><img class="frente" src="../img/frasco-figo.webp" alt="" width="560" height="802" loading="lazy"></span>
+          <span class="peca-nome">Couro e Figo</span><span class="peca-marca">Atelier Amostra, oriental</span>
+          <span class="peca-preco"><s>R$ 820,00</s> R$ 760,00</span></a></li>
+        <li data-slug="paleta-essencial" style="--fundo:#E3A78D;--tinta:#3B1711;--pigmento:#8E3B2C"><a class="peca foto" href="../produto/paleta-essencial/">
+          <span class="peca-img"><img class="frente" src="../img/produto-paleta.webp" alt="" width="665" height="756" loading="lazy"></span>
+          <span class="peca-nome">Paleta Essencial</span><span class="peca-marca">Studio Demonstração, maquiagem</span>
+          <span class="peca-preco">R$ 129,00</span></a></li>
+        <li data-slug="serum-diario" style="--fundo:#BAC4AE;--tinta:#22301F;--pigmento:#C9A93A"><a class="peca foto" href="../produto/serum-diario/">
+          <span class="peca-img"><img class="frente" src="../img/produto-serum.webp" alt="" width="665" height="756" loading="lazy"></span>
+          <span class="peca-nome">Sérum Diário</span><span class="peca-marca">Dermo Exemplo, rosto</span>
+          <span class="peca-preco">R$ 89,00</span></a></li>
+    </ul>
+    <div class="nenhum" data-nenhum hidden><p>Nenhum produto com esses filtros.</p><button class="botao" type="button" data-limpar>Limpar filtros</button></div>
+  </main>
+
+  <footer class="rodape">
+    <p>Aroma Exemplo</p>
+    <p>Rua Exemplo, 123, loja 4<br>Segunda a sábado, das 10h às 19h</p>
+    <p><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp (00) 00000-0000</a><br><a href="mailto:contato@example.com">contato@example.com</a></p>
+    <p><a href="../catalogo/">Catálogo completo</a></p>
+  </footer>
+  <dialog class="sacola" aria-labelledby="sacola-titulo">
+    <div class="sacola-topo"><h2 id="sacola-titulo">Sua sacola</h2><button type="button" data-fechar-sacola>Fechar</button></div>
+    <ul data-itens></ul>
+    <div class="sacola-vazia" data-vazia><p>Nada aqui ainda.</p><p>Escolha um perfume, grave um nome no vidro e mande o pedido pelo WhatsApp.</p><a class="botao" href="../catalogo/">Ver o catálogo</a></div>
+    <div class="sacola-pe" data-pe hidden><p>Total <strong data-total></strong></p><a class="botao" data-enviar href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Perfumaria%20Exemplo." target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><small>O pagamento é combinado com a loja. Nada é cobrado aqui.</small></div>
+  </dialog>
+  <p class="aviso-voz" role="status" data-aviso></p>
+</body>
+</html>
