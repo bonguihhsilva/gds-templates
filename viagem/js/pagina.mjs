@@ -61,68 +61,37 @@ function mudar(nova) {
 
 // --------------------------------------------------------------- DESTINO
 const hero = $('#destino')
+const cabine = $('.cabine')
+const janelas = $$('.janelinha', hero)
 const slides = $$('.slide', hero)
+const mergulho = $('.mergulho')
 const mouse = { x: new Mola(0, { stiffness: 60, damping: 18 }), y: new Mola(0, { stiffness: 60, damping: 18 }) }
 let heroVisivel = true, emCima = false, relogio
+if (reduz) hero.classList.add('is-parado')
 
-// Um único número por objeto define blur, sombra, camada e força do parallax.
-function aplicarZ(g, i) {
-  const z = parseFloat(g.style.getPropertyValue('--z')) || .5
-  const blur = z > 1.25 ? 3 : z > 1 ? 1.5 : 0
-  const sombra = Math.round(10 + z * 22)
-  g.style.zIndex = z > 1 ? 20 : 2
-  g.style.filter = `blur(${blur}px) drop-shadow(0 ${sombra}px ${sombra}px rgba(5,20,40,${(.16 + z * .1).toFixed(2)}))`
-  g.style.setProperty('--dur', `${(4.2 + (i % 4) * .6).toFixed(1)}s`)
-  g.style.setProperty('--atraso', `${(-i * .7).toFixed(1)}s`)
-  g.z = z
+function trocarDestino(id, primeira) {
+  janelas.forEach((b) => b.setAttribute('aria-checked', b.dataset.ir === id))
+  slides.forEach((s) => s.classList.toggle('is-ativo', s.dataset.destino === id))
+  $('img', mergulho).src = $('.passe-foto').src = `img/aerea-${id}.webp`
+  const linhas = [...slides.find((s) => s.dataset.destino === id).children]
+  linhas.forEach((el, i) => animar(el, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: (primeira ? 500 : 180) + i * 80, easing: EASE }))
 }
-slides.forEach((slide) => {
-  const palavra = $('.palavra', slide)
-  palavra.innerHTML = [...palavra.textContent].map((l) => `<span><i>${l}</i></span>`).join('')
-  const img = $('.produto', slide)
-  const flutua = criar('div', { className: 'produto-flutua' })
-  img.replaceWith(flutua); flutua.append(img)
-  $$('.g', slide).forEach(aplicarZ)
-})
-// Palavra gigante: mede a 100 px e escala para caber na largura e na altura da abertura.
-function ajustarPalavras() {
-  slides.forEach((slide) => {
-    const p = $('.palavra', slide)
-    p.style.fontSize = '100px'
-    const estreito = innerWidth <= 1100
-    p.style.fontSize = `${Math.min((hero.clientWidth * (estreito ? .92 : .8) / p.scrollWidth) * 100, hero.clientHeight * .4)}px`
+// Turbulência leve: a paisagem anda com o mouse. Ao rolar, a janela aberta cresce até virar a tela inteira.
+function quadroCabine(mx, my) {
+  if (!heroVisivel && scrollY > hero.offsetHeight) return
+  const balanco = `translate(${(mx * -22).toFixed(1)}px, ${(my * -16 + Math.sin(performance.now() / 1900) * 4).toFixed(1)}px)`
+  const aberta = janelas.find((b) => b.dataset.ir === viagem.destino)
+  $('img', aberta).style.transform = balanco
+  const p = faixa(scrollY / (hero.offsetHeight - innerHeight), .04, .82), e = p * p * (3 - 2 * p)
+  mergulho.classList.toggle('is-dentro', p > 0)
+  if (!p) return
+  const base = cabine.getBoundingClientRect(), v = $('.vidro', aberta).getBoundingClientRect()
+  Object.assign(mergulho.style, {
+    left: `${mix(v.left - base.left, 0, e)}px`, top: `${mix(v.top - base.top, 0, e)}px`,
+    width: `${mix(v.width, base.width, e)}px`, height: `${mix(v.height, base.height, e)}px`, borderRadius: `${mix(Math.min(150, v.width / 2), 0, e)}px`,
   })
-}
-ajustarPalavras()
-document.fonts?.ready.then(ajustarPalavras)
-addEventListener('resize', ajustarPalavras)
-
-function entrar(slide) {
-  $$('.palavra i', slide).forEach((l, i) => animar(l, [{ transform: 'translateY(115%) rotate(8deg)' }, { transform: 'none' }], { duration: 900, delay: 60 + i * 45, easing: EASE }))
-  animar($('.produto', slide), [
-    { transform: 'translateY(60%) scale(.35) rotate(-40deg)', opacity: 0 },
-    { transform: 'none', opacity: 1 },
-  ], { ...spring({ stiffness: 85, damping: 13 }), delay: 90 })
-  const palco = $('.palco', slide)
-  $$('.g', slide).forEach((g) => {
-    const dx = -palco.clientWidth * parseFloat(g.style.getPropertyValue('--x')) / 100
-    const dy = -palco.clientHeight * parseFloat(g.style.getPropertyValue('--y')) / 100
-    animar($('.g-in', g), [
-      { transform: `translate(${dx}px, ${dy}px) scale(0) rotate(-120deg)`, opacity: 0 },
-      { transform: 'none', opacity: 1 },
-    ], { ...spring({ stiffness: 70, damping: 12, mass: 1 + g.z * .6 }), delay: 260 })
-  })
-  $$('.slide-info > *, .slide-acao > *', slide).forEach((el, i) => animar(el, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 260 + i * 70, easing: EASE }))
-}
-function sair(slide) {
-  const anims = [
-    animar($('.produto', slide), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-70%) scale(.5) rotate(30deg)', opacity: 0 }], { duration: 480, easing: 'cubic-bezier(.55,0,.8,.4)' }),
-    ...$$('.palavra i', slide).map((l, i) => animar(l, [{ transform: 'none' }, { transform: 'translateY(-125%)' }], { duration: 420, delay: i * 22, easing: 'cubic-bezier(.55,0,.2,1)' })),
-    ...$$('.g-in', slide).map((g) => animar(g, [{ opacity: 1 }, { opacity: 0, transform: 'scale(.3)' }], { duration: 300 })),
-    ...$$('.slide-info > *, .slide-acao > *', slide).map((el) => animar(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 240 })),
-  ].filter(Boolean)
-  const fim = () => { if (slide.dataset.destino !== viagem.destino) slide.classList.remove('is-ativo') }
-  anims.length ? Promise.all(anims.map((a) => a.finished)).then(fim, () => {}) : fim()
+  $('img', mergulho).style.transform = balanco
+  mergulho.style.setProperty('--fala', faixa(p, .72, 1).toFixed(3))
 }
 const irPara = (id) => mudar(V.escolherDestino(viagem, id))
 // Enquanto ninguém escolheu nada, a abertura passeia sozinha pelos destinos.
@@ -131,8 +100,7 @@ function agendar() {
   if (mexeu || emCima || !heroVisivel || reduz) return
   relogio = setTimeout(() => irPara(destinos[(destinos.findIndex((d) => d.id === viagem.destino) + 1) % destinos.length].id), 5500)
 }
-const minis = $$('[data-ir]')
-minis.forEach((b) => b.addEventListener('click', () => { mexeu = true; irPara(b.dataset.ir); agendar() }))
+janelas.forEach((b) => b.addEventListener('click', () => { mexeu = true; irPara(b.dataset.ir); agendar() }))
 $$('.slide-acao .botao').forEach((b) => b.addEventListener('click', () => { mexeu = true; clearTimeout(relogio) }))
 hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { emCima = true; clearTimeout(relogio) } })
 hero.addEventListener('pointerleave', () => { emCima = false; mouse.x.alvo = 0; mouse.y.alvo = 0; agendar() })
@@ -154,13 +122,20 @@ $$('[role="radiogroup"]').forEach((grupo) => grupo.addEventListener('keydown', (
 
 // ------------------------------------------------------------------ DATA
 const barraMeses = $('.meses')
+const PRECO_DO_MES = { a: '25% mais cara', m: 'preço normal', b: '15% mais barata' }
+// Do frio ao calor: [graus, r, g, b]. A faixa do mês recebe a cor da sua máxima média.
+const CALOR = [[4, 40, 84, 168], [12, 128, 182, 226], [19, 236, 226, 170], [25, 250, 196, 74], [31, 240, 124, 52], [38, 196, 40, 34]]
+function corDoCalor(t) {
+  const i = clamp(CALOR.findIndex((c) => c[0] >= t), 1, CALOR.length - 1), a = CALOR[i - 1], b = CALOR[i], k = faixa(t, a[0], b[0])
+  return `rgb(${[1, 2, 3].map((n) => Math.round(mix(a[n], b[n], k))).join(' ')})`
+}
 const inicio = { ano: +primeiroDia.slice(0, 4), mes: V.mesDe(primeiroDia) }
 const mesNa = (i) => ({ ano: inicio.ano + Math.floor((inicio.mes + i) / 12), mes: (inicio.mes + i) % 12 })
 const indiceDe = (iso) => (+iso.slice(0, 4) - inicio.ano) * 12 + V.mesDe(iso) - inicio.mes
 const ULTIMO_MES = indiceDe(ultimoDia)
 let mesAtual = viagem.ida ? indiceDe(viagem.ida) : 1
 for (let i = 0; i < 12; i++) {
-  const b = criar('button', { type: 'button', className: 'mes' }, criar('b'), criar('i'), criar('span', { textContent: V.MESES[mesNa(i).mes].slice(0, 3) }))
+  const b = criar('button', { type: 'button', className: 'mes' }, criar('span'), criar('b'), criar('i'))
   b.addEventListener('click', () => { mesAtual = i; pintarCalendario(true) })
   barraMeses.append(b)
 }
@@ -169,8 +144,8 @@ function pintarMeses() {
   const d = V.destinoDe(viagem)
   $$('.mes').forEach((b, i) => {
     const { mes } = mesNa(i), t = d.maximas[mes]
-    b.className = `mes t-${d.temporada[mes]}`
-    b.style.setProperty('--t', (t / 40) * 78)
+    b.style.setProperty('--fundo', corDoCalor(t))
+    b.style.setProperty('--sobre', t < 9 || t > 34 ? '#FFFFFF' : '#10203A')
     $('b', b).textContent = `${t}°`
     b.setAttribute('aria-label', `${V.MESES[mes]}: máxima média de ${t} graus, ${V.TEMPORADA[d.temporada[mes]].toLowerCase()}`)
   })
@@ -180,7 +155,12 @@ function pintarCalendario(animado) {
   $('.cal-topo h3').textContent = `${V.MESES[mes]} ${ano}`
   $('[data-mes="-1"]').disabled = mesAtual === 0
   $('[data-mes="1"]').disabled = mesAtual === ULTIMO_MES
-  $$('.mes').forEach((b, i) => b.setAttribute('aria-pressed', i === mesAtual))
+  $$('.mes').forEach((b, i) => {
+    const aberto = i === mesAtual, { mes: m } = mesNa(i), t = V.destinoDe(viagem).temporada[m]
+    b.setAttribute('aria-pressed', aberto)
+    $('span', b).textContent = aberto ? V.MESES[m] : V.MESES[m].slice(0, 3)
+    $('i', b).textContent = aberto ? `${V.TEMPORADA[t]}, ${PRECO_DO_MES[t]}` : V.TEMPORADA[t].split(' ')[0].toLowerCase()
+  })
   const foco = document.activeElement?.dataset?.dia
   const limite = viagem.ida && !viagem.volta ? V.somarDias(viagem.ida, V.NOITES_MAX) : null
   const dias = $('.cal-dias')
@@ -413,11 +393,10 @@ const secBilhete = $('#bilhete')
 const carimbo = $('.carimbo')
 const campo = (nome, ...conteudo) => $(`[data-campo="${nome}"]`).replaceChildren(...conteudo)
 const linkPara = (alvo, rotulo) => criar('a', { href: `#${alvo}`, textContent: rotulo })
-let bilheteVisivel = false
+let bilheteVisivel = reduz
 let totalMola = new Mola(0, { stiffness: 90, damping: 20 }), totalPintado = null
 function pintarBilhete() {
   const d = V.destinoDe(viagem), q = V.quartoDe(viagem), n = V.noites(viagem), c = V.conta(viagem), lista = V.passeiosDe(viagem)
-  $('.passe-mundo').src = `img/${d.id}.webp`
   texto('[data-completo]', d.completo); texto('[data-sigla]', d.sigla)
   campo('data', n ? `${V.dataCurta(viagem.ida)} a ${V.dataCurta(viagem.volta)} de ${viagem.volta.slice(0, 4)}, ${n} noites` : linkPara('quando', 'Escolher a data'))
   campo('quarto', q ? q.nome : linkPara('hospedagem', 'Escolher onde dormir'))
@@ -448,13 +427,14 @@ function bater() {
   animar(carimbo, [{ transform: 'scale(2.6) rotate(24deg)', opacity: 0 }, { transform: 'scale(.93)', opacity: 1, offset: .7 }, { transform: 'none', opacity: .92 }], { duration: 420, delay: 350, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'backwards' })
   animar($('.passe'), [{ transform: 'none' }, { transform: 'translateY(9px) rotate(-.5deg)' }, { transform: 'none' }], { duration: 320, delay: 640, easing: 'ease-out', fill: 'none' })
 }
-new IntersectionObserver(([e]) => { bilheteVisivel = e.isIntersecting; if (bilheteVisivel) bater() }, { rootMargin: '-30% 0px' }).observe($('.passe'))
+// A impressora solta o bilhete em trancos, linha por linha, conforme a rolagem.
+let impresso = -1
 function quadroBilhete() {
   const r = secBilhete.getBoundingClientRect()
   if (r.top > innerHeight || r.bottom < 0) return
-  const e = clamp(1 - r.top / innerHeight)
-  $('.bilhete-palavra').style.transform = `translateY(${mix(60, 0, e)}%)`
-  $('.passe-mundo').style.transform = `translateY(${mix(70, 0, e)}px) rotate(${mix(-24, 5, e)}deg)`
+  const p = Math.round(faixa(-r.top / innerHeight, -.72, -.04) * 26) / 26
+  if (p !== impresso) { impresso = p; $('.passe').style.transform = p < 1 ? `translateY(${((p - 1) * 100).toFixed(2)}%)` : '' }
+  if (p === 1 && !bilheteVisivel) { bilheteVisivel = true; bater() }
 }
 
 // ---------------------------------------------------------------- RESUMO
@@ -477,12 +457,7 @@ function pintar(antes) {
   const d = V.destinoDe(viagem), mudouDestino = !antes || antes.destino !== viagem.destino
   if (mudouDestino) {
     raiz.dataset.destino = d.id
-    const novo = slides.find((s) => s.dataset.destino === d.id)
-    if (antes) sair(slides.find((s) => s.dataset.destino === antes.destino))
-    slides.forEach((s) => { if (!antes) s.classList.remove('is-ativo') })
-    novo.classList.add('is-ativo')
-    entrar(novo)
-    minis.forEach((b) => b.setAttribute('aria-checked', b.dataset.ir === d.id))
+    trocarDestino(d.id, !antes)
     texto('[data-nome]', d.nome)
     pintarMeses()
     imagemVista(d.id)
@@ -511,14 +486,7 @@ function quadro(agora) {
   const dt = Math.min(.05, (agora - anterior) / 1000)
   anterior = agora
   const mx = mouse.x.passo(dt), my = mouse.y.passo(dt)
-  // A rolagem desmonta a abertura: a miniatura gira e afunda, os objetos sobem conforme a profundidade.
-  const sai = clamp(scrollY / hero.offsetHeight)
-  if (sai < 1) {
-    const slide = slides.find((s) => s.dataset.destino === viagem.destino)
-    $('.produto-flutua', slide).style.transform = `translate(${mx * 22}px, ${my * 18 + sai * 160}px) rotate(${mx * 4 + sai * 22}deg) scale(${1 + sai * .16})`
-    $$('.g', slide).forEach((g) => (g.style.transform = `translate(${mx * 46 * g.z}px, ${my * 46 * g.z - sai * 420 * g.z}px)`))
-    $('.palavra', slide).style.transform = `translateY(${sai * 40}%)`
-  }
+  quadroCabine(mx, my)
   quadroHospedagem(mx)
   quadroRoteiro(dt)
   quadroBilhete()

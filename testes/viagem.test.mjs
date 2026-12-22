@@ -103,6 +103,6 @@ test('o HTML traz os mesmos destinos, quartos, passeios e preços dos dados', ()
 })
 test('toda imagem do HTML e das cenas montadas no JS existe', () => {
   const srcs = [...html.matchAll(/src="(img\/[^"]+)"/g)].map((m) => m[1])
-  srcs.push(...destinos.map((d) => `img/vista-${d.id}.webp`), 'img/mala-fechada.webp')
+  srcs.push(...destinos.flatMap((d) => [`img/vista-${d.id}.webp`, `img/aerea-${d.id}.webp`]), 'img/mala-fechada.webp')
   for (const src of new Set(srcs)) assert.ok(existsSync(new URL(`../viagem/${src}`, import.meta.url)), src)
 })
