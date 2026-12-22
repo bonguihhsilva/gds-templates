@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR" data-destino="noronha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://demos.gds-frame.com/viagem/">
+  <title>Carimbo Exemplo Viagens · Monte a sua viagem</title>
+  <meta name="description" content="Modelo de landing page para agência de viagens: o visitante escolhe destino, data, acomodação e passeios e recebe o roteiro pronto para mandar no WhatsApp.">
+  <meta name="theme-color" content="#2BB8BE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23DB3B1E'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M9 18.5 23 12l-4.5 11-2.6-4.4z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>[data-demo-aviso]{position:fixed;left:10px;bottom:10px;z-index:2147483647;pointer-events:none;max-width:calc(100vw - 100px);padding:6px 12px;border:1px solid #22D3EE;border-radius:999px;background:#0A0B0D;color:#F4F1EB;font:600 11px/1.35 system-ui,sans-serif}@media (max-width:1100px){[data-demo-aviso]{left:0;bottom:auto;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;max-width:none;padding:10px 1px;border-radius:6px;font-size:9px;line-height:1.2;white-space:nowrap}}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Shrikhand&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="js/pagina.mjs"></script>
+</head>
+<body>
+  <div data-demo-aviso role="note">Página de demonstração. Negócio e contatos fictícios.</div>
+
+  <main>
+    <!-- DESTINO --------------------------------------------------------- -->
+    <section id="destino" class="hero">
+      <div class="hero-fundo" aria-hidden="true"></div>
+      <header class="topo">
+        <a class="logo" href="#destino" aria-label="Carimbo Exemplo Viagens, início"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><circle class="aro" cx="16" cy="16" r="11.6"/><path d="M9 18.5 23 12l-4.5 11-2.6-4.4z"/></svg>Carimbo</a>
+        <a class="topo-link" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Falar com a agência</a>
+      </header>
+      <h1 class="sr-only">Monte a sua viagem: destino, data, acomodação e passeios</h1>
+      <div class="hero-slides">
+        <article class="slide is-ativo" data-destino="noronha" aria-label="Fernando de Noronha">
+          <p class="palavra" aria-hidden="true">Noronha</p>
+          <div class="palco">
+            <img class="produto" src="img/noronha.webp" alt="Ilha em miniatura com dois morros, praia e mar transparente" width="1000" height="1000">
+            <span class="g" style="--x:-47;--y:-14;--w:17;--z:1.32;--r:-14"><span class="g-in"><img src="img/obj-coco.webp" alt=""></span></span>
+            <span class="g" style="--x:47;--y:-26;--w:15;--z:0.62;--r:16"><span class="g-in"><img src="img/obj-estrela.webp" alt=""></span></span>
+            <span class="g" style="--x:-43;--y:30;--w:14;--z:0.7;--r:12"><span class="g-in"><img src="img/obj-concha.webp" alt=""></span></span>
+            <span class="g" style="--x:46;--y:27;--w:17;--z:1.22;--r:-10"><span class="g-in"><img src="img/obj-oculos.webp" alt=""></span></span>
+          </div>
+          <div class="slide-info">
+            <h2>Fernando de Noronha, Brasil</h2>
+            <p>Mar que parece vidro, dois morros gêmeos e tartaruga passando do lado do pé.</p>
+          </div>
+          <div class="slide-acao">
+            <p class="preco"><small>voo por pessoa, desde</small>R$ 2.457</p>
+            <a class="botao" href="#quando">Vou para Noronha</a>
+          </div>
+        </article>
+        <article class="slide" data-destino="bariloche" aria-label="Bariloche">
+          <p class="palavra" aria-hidden="true">Bariloche</p>
+          <div class="palco">
+            <img class="produto" src="img/bariloche.webp" alt="Montanha nevada em miniatura com lago, pinheiros e chalé" width="1000" height="1000" loading="lazy">
+            <span class="g" style="--x:-47;--y:-14;--w:17;--z:1.32;--r:-14"><span class="g-in"><img src="img/obj-luva.webp" alt=""></span></span>
+            <span class="g" style="--x:47;--y:-26;--w:15;--z:0.62;--r:16"><span class="g-in"><img src="img/obj-pinha.webp" alt=""></span></span>
+            <span class="g" style="--x:-43;--y:30;--w:14;--z:0.7;--r:12"><span class="g-in"><img src="img/obj-caneca.webp" alt=""></span></span>
+            <span class="g" style="--x:46;--y:27;--w:17;--z:1.22;--r:-10"><span class="g-in"><img src="img/obj-binoculo.webp" alt=""></span></span>
+          </div>
+          <div class="slide-info">
+            <h2>Bariloche, Argentina</h2>
+            <p>Neve até a janela, lago azul-escuro e chocolate quente como item de primeira necessidade.</p>
+          </div>
+          <div class="slide-acao">
+            <p class="preco"><small>voo por pessoa, desde</small>R$ 2.091</p>
+            <a class="botao" href="#quando">Vou para Bariloche</a>
+          </div>
+        </article>
+        <article class="slide" data-destino="lisboa" aria-label="Lisboa">
+          <p class="palavra" aria-hidden="true">Lisboa</p>
+          <div class="palco">
+            <img class="produto" src="img/lisboa.webp" alt="Ladeira de Lisboa em miniatura com casas coloridas e bonde amarelo" width="1000" height="1000" loading="lazy">
+            <span class="g" style="--x:-47;--y:-14;--w:17;--z:1.32;--r:-14"><span class="g-in"><img src="img/obj-azulejo.webp" alt=""></span></span>
+            <span class="g" style="--x:47;--y:-26;--w:15;--z:0.62;--r:16"><span class="g-in"><img src="img/obj-cravo.webp" alt=""></span></span>
+            <span class="g" style="--x:-43;--y:30;--w:14;--z:0.7;--r:12"><span class="g-in"><img src="img/obj-andorinha.webp" alt=""></span></span>
+            <span class="g" style="--x:46;--y:27;--w:17;--z:1.22;--r:-10"><span class="g-in"><img src="img/obj-natinha.webp" alt=""></span></span>
+          </div>
+          <div class="slide-info">
+            <h2>Lisboa, Portugal</h2>
+            <p>Ladeira, azulejo, bonde amarelo e um pastel de nata a cada esquina.</p>
+          </div>
+          <div class="slide-acao">
+            <p class="preco"><small>voo por pessoa, desde</small>R$ 3.978</p>
+            <a class="botao" href="#quando">Vou para Lisboa</a>
+          </div>
+        </article>
+        <article class="slide" data-destino="marrakech" aria-label="Marrakech">
+          <p class="palavra" aria-hidden="true">Marrakech</p>
+          <div class="palco">
+            <img class="produto" src="img/marrakech.webp" alt="Medina de Marrakech em miniatura com muralha, minarete e duna" width="1000" height="1000" loading="lazy">
+            <span class="g" style="--x:-47;--y:-14;--w:17;--z:1.32;--r:-14"><span class="g-in"><img src="img/obj-lanterna.webp" alt=""></span></span>
+            <span class="g" style="--x:47;--y:-26;--w:15;--z:0.62;--r:16"><span class="g-in"><img src="img/obj-babucha.webp" alt=""></span></span>
+            <span class="g" style="--x:-43;--y:30;--w:14;--z:0.7;--r:12"><span class="g-in"><img src="img/obj-cha.webp" alt=""></span></span>
+            <span class="g" style="--x:46;--y:27;--w:17;--z:1.22;--r:-10"><span class="g-in"><img src="img/obj-laranja.webp" alt=""></span></span>
+          </div>
+          <div class="slide-info">
+            <h2>Marrakech, Marrocos</h2>
+            <p>Muralha cor de barro, pátio com fonte e o deserto logo depois da última esquina.</p>
+          </div>
+          <div class="slide-acao">
+            <p class="preco"><small>voo por pessoa, desde</small>R$ 4.522</p>
+            <a class="botao" href="#quando">Vou para Marrakech</a>
+          </div>
+        </article>
+      </div>
+      <div class="minis" role="radiogroup" aria-label="Escolha o destino">
+        <button type="button" role="radio" aria-checked="true" data-ir="noronha"><img src="img/noronha.webp" alt="" width="120" height="120"><span>Noronha</span></button>
+        <button type="button" role="radio" aria-checked="false" data-ir="bariloche"><img src="img/bariloche.webp" alt="" width="120" height="120"><span>Bariloche</span></button>
+        <button type="button" role="radio" aria-checked="false" data-ir="lisboa"><img src="img/lisboa.webp" alt="" width="120" height="120"><span>Lisboa</span></button>
+        <button type="button" role="radio" aria-checked="false" data-ir="marrakech"><img src="img/marrakech.webp" alt="" width="120" height="120"><span>Marrakech</span></button>
+      </div>
+    </section>
+
+    <!-- DATA ------------------------------------------------------------ -->
+    <section id="quando" class="quando">
+      <div class="cabeca">
+        <h2 class="titulo">Quando?</h2>
+        <p class="apoio">Cada barra é a temperatura máxima média do mês em <span data-nome>Noronha</span>. Toque num mês e marque a ida e a volta no calendário.</p>
+      </div>
+      <div class="meses" role="group" aria-label="Meses"></div>
+      <ul class="legenda"><li class="t-a">Alta temporada, 25% mais cara</li><li class="t-m">Média</li><li class="t-b">Baixa, 15% mais barata</li></ul>
+      <div class="datas">
+        <div class="calendario">
+          <div class="cal-topo">
+            <button class="seta" type="button" data-mes="-1" aria-label="Mês anterior">←</button>
+            <h3 aria-live="polite"></h3>
+            <button class="seta" type="button" data-mes="1" aria-label="Próximo mês">→</button>
+          </div>
+          <div class="cal-semana" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+          <div class="cal-dias"></div>
+        </div>
+        <div class="datas-resumo">
+          <p class="datas-frase" aria-live="polite">Marque o dia da ida.</p>
+          <p class="datas-nota"></p>
+          <div class="pessoas">
+            <span id="rotulo-pessoas">Quantas pessoas vão?</span>
+            <div class="qtd" role="group" aria-labelledby="rotulo-pessoas">
+              <button type="button" data-pessoas="-1" aria-label="Uma pessoa a menos">−</button>
+              <output aria-live="polite">2</output>
+              <button type="button" data-pessoas="1" aria-label="Uma pessoa a mais">+</button>
+            </div>
+          </div>
+          <a class="botao" href="#hospedagem">Escolher onde dormir</a>
+        </div>
+      </div>
+      <noscript><p class="apoio">Diga a data da ida e da volta <a href="https://wa.me/5500000000000">pelo WhatsApp</a> e montamos o orçamento.</p></noscript>
+    </section>
+
+    <!-- ACOMODAÇÃO ------------------------------------------------------ -->
+    <section id="hospedagem" class="hospedagem">
+      <div class="janela" aria-hidden="true">
+        <div class="vista"></div>
+        <div class="vista-ceu"></div>
+        <div class="comodo">
+        <img class="cena is-ativo" data-cena="pousada" src="img/quarto-pousada.webp" alt="" width="1600" height="900" loading="lazy">
+        <img class="cena" data-cena="hotel" src="img/quarto-hotel.webp" alt="" width="1600" height="900" loading="lazy">
+        <img class="cena" data-cena="suite" src="img/quarto-suite.webp" alt="" width="1600" height="900" loading="lazy">
+        </div>
+        <div class="abajur"></div>
+      </div>
+      <div class="hosp-topo">
+        <h2 class="titulo">Acordar<br>com essa vista</h2>
+        <label class="relogio"><span>Na janela, <output>9h</output></span><input type="range" min="6" max="23" step="0.25" value="9" aria-label="Hora do dia na janela"></label>
+      </div>
+      <div class="quartos" role="radiogroup" aria-label="Escolha a acomodação">
+          <button class="quarto" type="button" role="radio" aria-checked="false" data-quarto="pousada">
+            <b>Pousada</b><span>Madeira, manta de algodão e café feito por quem mora ali. A janela abre inteira.</span><em><i data-diaria="pousada">R$ 420</i> a noite, por quarto</em>
+          </button>
+          <button class="quarto" type="button" role="radio" aria-checked="false" data-quarto="hotel">
+            <b>Hotel de charme</b><span>Cama grande, luz boa e recepção que resolve. Perto de tudo, longe do barulho.</span><em><i data-diaria="hotel">R$ 780</i> a noite, por quarto</em>
+          </button>
+          <button class="quarto" type="button" role="radio" aria-checked="false" data-quarto="suite">
+            <b>Suíte com banheira</b><span>A banheira fica na frente da janela. É por isso que ela custa mais.</span><em><i data-diaria="suite">R$ 1.460</i> a noite, por quarto</em>
+          </button>
+      </div>
+    </section>
+
+    <!-- PASSEIOS -------------------------------------------------------- -->
+    <section id="passeios" class="passeios">
+      <div class="mala-lado">
+        <h2 class="titulo">O que vai<br>na mala?</h2>
+        <p class="apoio">Toque num passeio e ele entra na mala. Toque de novo e ele sai.</p>
+        <div class="mala"><img src="img/mala.webp" alt="Mala de couro aberta" width="878" height="631" loading="lazy"><div class="mala-vagas" aria-hidden="true"></div></div>
+        <p class="mala-conta" aria-live="polite">Mala vazia</p>
+      </div>
+      <div class="passeios-grupos">
+        <ul class="passeios-lista" data-passeios="noronha" aria-label="Passeios em Noronha">
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="mergulho">
+            <img src="img/p-mergulho.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Mergulho com cilindro</b><span>Batismo com instrutor, até 12 metros, com água clara do começo ao fim.</span><em>3 h · R$ 620</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="barco">
+            <img src="img/p-barco.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Volta de barco na ilha</b><span>As praias vistas do mar, com parada para nadar e golfinho no caminho.</span><em>4 h · R$ 340</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="trilha">
+            <img src="img/p-trilha.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Trilha ao amanhecer</b><span>Sobe no escuro, chega no mirante junto com o sol. Vale o despertador.</span><em>2 h · R$ 180</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="tartarugas">
+            <img src="img/p-tartarugas.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Nado com tartarugas</b><span>Máscara, colete e um guia que sabe onde elas tomam café.</span><em>2 h · R$ 210</em>
+          </button></li>
+        </ul>
+        <ul class="passeios-lista" data-passeios="bariloche" aria-label="Passeios em Bariloche">
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="esqui">
+            <img src="img/p-esqui.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Primeira aula de esqui</b><span>Botas, esquis e professor paciente. Cair faz parte do pacote.</span><em>4 h · R$ 780</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="teleferico">
+            <img src="img/p-teleferico.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Teleférico até o topo</b><span>A cabine sobe devagar e o lago inteiro aparece lá embaixo.</span><em>2 h · R$ 240</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="chocolate">
+            <img src="img/p-chocolate.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Oficina de chocolate</b><span>Você tempera, recheia e leva a caixa. Se ela durar até o hotel.</span><em>2 h · R$ 190</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="lago">
+            <img src="img/p-lago.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Barco pelo lago</b><span>Bosque, ilha e montanha com neve dos dois lados.</span><em>5 h · R$ 360</em>
+          </button></li>
+        </ul>
+        <ul class="passeios-lista" data-passeios="lisboa" aria-label="Passeios em Lisboa">
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="bonde">
+            <img src="img/p-bonde.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Bonde pelas ladeiras</b><span>Sobe rangendo, vira onde não cabe e para nos melhores miradouros.</span><em>3 h · R$ 140</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="nata">
+            <img src="img/p-nata.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Aula de pastel de nata</b><span>Massa, creme, forno alto. Come-se tudo no final, com canela.</span><em>2 h · R$ 320</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="fado">
+            <img src="img/p-fado.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Noite de fado</b><span>Luz baixa, guitarra portuguesa e jantar. Silêncio, que se vai cantar.</span><em>3 h · R$ 410</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="palacio">
+            <img src="img/p-palacio.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Palácio de Sintra</b><span>Um castelo vermelho e amarelo no alto da serra, como desenho de criança.</span><em>Dia inteiro · R$ 470</em>
+          </button></li>
+        </ul>
+        <ul class="passeios-lista" data-passeios="marrakech" aria-label="Passeios em Marrakech">
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="camelo">
+            <img src="img/p-camelo.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Deserto de camelo</b><span>Fim de tarde nas dunas, jantar em tenda e céu com estrela demais.</span><em>5 h · R$ 390</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="balao">
+            <img src="img/p-balao.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Voo de balão</b><span>Decola antes do sol. Lá de cima, o deserto e a serra com neve juntos.</span><em>4 h · R$ 1.180</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="tagine">
+            <img src="img/p-tagine.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Cozinha no pátio</b><span>Compra no mercado, prepara o tagine e almoça o que fez.</span><em>4 h · R$ 280</em>
+          </button></li>
+          <li><button class="passeio" type="button" aria-pressed="false" data-passeio="hammam">
+            <img src="img/p-hammam.webp" alt="" width="600" height="600" loading="lazy">
+            <b>Banho hammam</b><span>Vapor, sabão preto e toalha quente. Você sai outra pessoa.</span><em>2 h · R$ 260</em>
+          </button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ROTEIRO: capítulo com scroll ------------------------------------- -->
+    <section id="roteiro" class="roteiro">
+      <div class="roteiro-sticky">
+        <div class="roteiro-texto">
+          <h2 class="roteiro-titulo">Seus dias em <span data-nome>Noronha</span></h2>
+          <div class="roteiro-numero" aria-hidden="true"><span>Dia 1</span></div>
+          <div class="roteiro-etapa" aria-live="polite"><p class="roteiro-data"></p><h3></h3><p></p></div>
+        </div>
+        <div class="roteiro-palco">
+          <svg class="dial" viewBox="0 0 600 600" aria-hidden="true">
+            <g class="dial-ticks"></g>
+            <circle class="dial-trilha" cx="300" cy="300" r="268" pathLength="360"/>
+            <circle class="dial-arco" cx="300" cy="300" r="268" pathLength="360"/>
+          </svg>
+          <div class="roteiro-fotos" aria-hidden="true"></div>
+          <div class="dial-botoes" role="group" aria-label="Ir para o dia"></div>
+          <div class="aviao" aria-hidden="true"><img src="img/aviao.webp" alt="" width="300" height="300" loading="lazy"></div>
+        </div>
+      </div>
+      <!-- Com movimento reduzido, os dias aparecem em lista. -->
+      <ol class="roteiro-lista"></ol>
+    </section>
+
+    <!-- BILHETE ---------------------------------------------------------- -->
+    <section id="bilhete" class="bilhete">
+      <p class="bilhete-palavra" aria-hidden="true">Vamos?</p>
+      <div class="passe">
+        <img class="passe-mundo" src="img/noronha.webp" alt="" width="1000" height="1000" loading="lazy">
+        <div class="passe-corpo">
+          <h2>Sua viagem</h2>
+          <p class="passe-rota"><span><small>de</small>Casa</span><i aria-hidden="true"></i><span><small>para</small><b data-completo>Fernando de Noronha</b></span></p>
+          <dl>
+            <div><dt>Ida e volta</dt><dd data-campo="data">A escolher</dd></div>
+            <div><dt>Acomodação</dt><dd data-campo="quarto">A escolher</dd></div>
+            <div><dt>Passeios</dt><dd data-campo="passeios">Nenhum por enquanto</dd></div>
+            <div><dt>Pessoas</dt><dd data-campo="pessoas">2</dd></div>
+          </dl>
+        </div>
+        <div class="passe-canhoto">
+          <p class="passe-sigla" data-sigla>FEN</p>
+          <dl>
+            <div><dt>Voos</dt><dd data-campo="voo"></dd></div>
+            <div><dt>Hospedagem</dt><dd data-campo="hospedagem"></dd></div>
+            <div><dt>Passeios</dt><dd data-campo="valor-passeios"></dd></div>
+          </dl>
+          <p class="passe-total"><small>Estimativa para <span data-campo="grupo">2 pessoas</span></small><b data-campo="total"></b></p>
+          <a class="botao" data-whatsapp href="https://wa.me/5500000000000" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+          <div class="barras" aria-hidden="true"></div>
+        </div>
+        <div class="carimbo" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="aro-texto" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="52"/><text><textPath href="#aro-texto" textLength="425">ROTEIRO PRONTO · BOA VIAGEM · </textPath></text><path class="cheio" d="M66 110 136 76l-22 56-13-22z"/></svg></div>
+      </div>
+      <p class="bilhete-nota">A agência confere lugar no voo e no hotel e responde com o valor final no mesmo dia útil.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="logo" href="#destino" aria-label="Carimbo Exemplo Viagens, voltar ao início"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><circle class="aro" cx="16" cy="16" r="11.6"/><path d="M9 18.5 23 12l-4.5 11-2.6-4.4z"/></svg>Carimbo</a>
+    <p>Rua Exemplo, 100, Centro, Cidade Exemplo. Segunda a sexta, 9h às 18h.</p>
+    <p>© 2026 Carimbo Exemplo Viagens. Valores fictícios. Modelo de site da GDS Frame.</p>
+  </footer>
+
+  <!-- Resumo que acompanha a rolagem -->
+  <nav class="barra" aria-label="Resumo da viagem" hidden>
+    <a href="#destino" data-passo="destino"><small>Destino</small><b></b></a>
+    <a href="#quando" data-passo="data"><small>Data</small><b></b></a>
+    <a href="#hospedagem" data-passo="quarto"><small>Dormir</small><b></b></a>
+    <a href="#passeios" data-passo="passeios"><small>Passeios</small><b></b></a>
+    <a class="barra-total" href="#bilhete"><small>Total</small><b></b></a>
+  </nav>
+</body>
+</html>
