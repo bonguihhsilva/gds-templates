@@ -7,7 +7,6 @@ Modelos de sites e landing pages em HTML, CSS e JavaScript, sem build, publicado
 | `fisio/` | Fisioterapia | Estático |
 | `turismo/` | Agência de viagens | Estático |
 | `restaurante/` | Hamburgueria | Estático |
-| `loja/` | Loja | Estático |
 | `barbearia/` | Barbearia | Estático |
 | `petshop/` | Pet shop | Estático |
 | `celulares/` | Assistência técnica | Estático |
@@ -15,6 +14,7 @@ Modelos de sites e landing pages em HTML, CSS e JavaScript, sem build, publicado
 | `chinesa/` | Restaurante chinês | Scroll trigger |
 | `odonto/` | Odontologia | Scroll trigger |
 | `viagem/` | Agência de viagens, com montagem do roteiro | Scroll trigger |
+| `loja/` | Perfumaria, com névoa e frascos em WebGL2 | Scroll trigger |
 | `walkin/` | Academia, barbearia, residencial, casa de chá, galeria e padaria | Walk-in |
 
 O índice separa os modelos em três categorias: **Estáticos** (sem animação de rolagem), **Scroll trigger** (a rolagem conduz a cena) e **Walk-in** (a rolagem move a câmera pelo lugar; cada página de `walkin/` tem cartão próprio). A capa de cada cartão fica em `capas/<pasta>.webp` (800×500, sem metadados; para walk-in, `walkin-<pasta>.webp`).

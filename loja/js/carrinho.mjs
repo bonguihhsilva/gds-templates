@@ -20,16 +20,33 @@ export const itens = (carrinho, produtos) => Object.entries(carrinho).flatMap(([
 export const quantidade = (carrinho, produtos) => itens(carrinho, produtos).reduce((s, i) => s + i.n, 0)
 export const total = (carrinho, produtos) => itens(carrinho, produtos).reduce((s, i) => s + precoDe(i.produto) * i.n, 0)
 
-export function mensagem(carrinho, produtos) {
+export function mensagem(carrinho, produtos, gravacoes = {}) {
   const lista = itens(carrinho, produtos)
   if (!lista.length) return null
   return [
     'Olá! Vim pelo site e gostaria de fazer este pedido:',
     '',
-    ...lista.map(({ produto: p, n }) => `• ${n}x ${p.brand} — ${p.name}${p.volumeMl ? ` (${p.volumeMl}ml)` : ''} — ${formatar(precoDe(p) * n)}`),
+    ...lista.map(({ produto: p, n }) => `• ${n}x ${p.brand} — ${p.name}${p.volumeMl ? ` (${p.volumeMl}ml)` : ''} — ${formatar(precoDe(p) * n)}${gravacoes[p.id] ? `\n  Gravar no vidro: “${gravacoes[p.id]}”` : ''}`),
     '',
     `Total: ${formatar(total(carrinho, produtos))}`,
   ].join('\n')
+}
+
+// Nome gravado no vidro: só letras, números e poucos sinais, até caber na face do frasco.
+export const CHAVE_GRAVACAO = 'gds-loja-gravacao'
+export const LIMITE_GRAVACAO = 12
+export const limparGravacao = (texto) => String(texto ?? '').replace(/[^\p{L}\p{N} .&'’+-]/gu, '').replace(/\s+/g, ' ').replace(/^ /, '').slice(0, LIMITE_GRAVACAO)
+export function lerGravacoes(armazenamento) {
+  try {
+    const dados = JSON.parse(armazenamento.getItem(CHAVE_GRAVACAO))
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) return {}
+    return Object.fromEntries(Object.entries(dados).map(([id, t]) => [id, typeof t === 'string' ? limparGravacao(t).trim() : '']).filter(([, t]) => t))
+  } catch {
+    return {}
+  }
+}
+export function salvarGravacoes(armazenamento, gravacoes) {
+  try { armazenamento.setItem(CHAVE_GRAVACAO, JSON.stringify(gravacoes)) } catch { /* armazenamento bloqueado */ }
 }
 
 export function ler(armazenamento) {
